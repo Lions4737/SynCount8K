@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="title" content="SynCount8K: A Synthetic Dataset for Count-Consistent Text-to-Image Generation">
+  <meta name="description" content="SynCount8K pairs 8,000 synthetic images with count-verified prompts. We use LoRA to improve object counts in SDXL, FLUX.2 Klein, and Qwen-Image.">
+  <meta name="author" content="Shuntaro Tokuda, Yusuke Matsui">
+  <meta name="keywords" content="SynCount8K, text-to-image generation, object counting, LoRA, computer vision">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SynCount8K">
+  <meta property="og:title" content="SynCount8K: A Synthetic Dataset for Count-Consistent Text-to-Image Generation">
+  <meta property="og:description" content="SynCount8K pairs 8,000 synthetic images with count-verified prompts. We use LoRA to improve object counts in SDXL, FLUX.2 Klein, and Qwen-Image.">
+  <meta name="citation_title" content="SynCount8K: A Synthetic Dataset for Count-Consistent Text-to-Image Generation">
+  <meta name="citation_author" content="Tokuda, Shuntaro">
+  <meta name="citation_author" content="Matsui, Yusuke">
+  <meta name="citation_conference_title" content="Data4VFM Workshop at WACV 2027">
+  <meta name="theme-color" content="#ffffff">
+  <title>SynCount8K: A Synthetic Dataset for Count-Consistent Text-to-Image Generation</title>
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <script defer src="static/js/index.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#abstract">Skip to abstract</a>
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <a class="publication-venue" href="https://data4vfm-wacv2027workshop.github.io/" target="_blank" rel="noopener noreferrer" title="Visit the official Data4VFM workshop page">Data4VFM Workshop at WACV 2027</a>
+            <h1 class="title is-1 publication-title"><span><span class="short-title"><strong>SynCount8K</strong>:</span> A Synthetic Dataset for</span>
+              <span>Count-Consistent <span class="topic">Text-to-Image Generation</span></span></h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Shuntaro Tokuda</span><span aria-hidden="true" class="sep">·</span><span class="author-block">Yusuke Matsui</span>
+            </div>
+            <div class="institution">The University of Tokyo</div>
+            <div class="publication-links">
+              <!-- Link the final paper here when it is available. The preview opens a local reading view. -->
+              <button class="external-link button is-normal is-rounded is-dark" type="button" id="paper" aria-haspopup="dialog" aria-label="Read paper overview" title="View the abstract">Paper</button>
+              <a class="external-link button is-normal is-rounded is-dark" href="#dataset">Dataset</a>
+              <!-- Replace this button with a link when the code is available. -->
+              <button type="button" class="external-link button is-normal is-rounded is-dark pending" id="code" aria-disabled="true">Code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Original artwork from Figure 1 of the manuscript. -->
+  <section class="hero teaser" aria-label="SDXL comparison on unseen classes">
+    <figure class="container is-max-desktop">
+      <button type="button" class="enlarge paper-teaser" aria-haspopup="dialog" aria-label="Enlarge the comparison from the paper" data-caption="SDXL and SDXL with LoRA using SynCount8K">
+        <img src="static/images/teaser.webp" alt="Five prompts ask for two bananas in the street, three boats, five cakes, seven pizzas in the park and nine chairs. The original SDXL outputs in the top row miss the requested counts. SDXL with LoRA trained on SynCount8K matches all five in the bottom row." width="2495" height="925" fetchpriority="high">
+      </button>
+      <figcaption class="teaser-caption">SynCount8K is effective for count-consistent text-to-image generation.</figcaption>
+    </figure>
+  </section>
+
+<!-- Paper abstract -->
+<section class="section hero is-light" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content prose">
+          
+          <p>Despite recent advances in text-to-image (T2I) generation, accurately controlling the number of objects remains challenging, especially for open models such as Stable Diffusion. Existing object count control methods have limited accuracy and require complex inference-time control mechanisms to enforce target counts, resulting in slower inference. To address this issue, we construct <strong>SynCount8K</strong>, a synthetic dataset comprising <strong>8,000 count-consistent image-text pairs</strong> for learning object counts in text-to-image generation. Using this dataset, we establish a simple yet strong LoRA fine-tuning baseline that substantially improves object count consistency. Surprisingly, straightforward LoRA fine-tuning without additional inference-time control achieves better count consistency than existing methods. Since our approach introduces no additional procedures at inference time, it generates images more than five times faster than the current state-of-the-art method, CountGen.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+  <section class="section" id="dataset">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">The SynCount8K dataset</h2>
+      <p class="prose">We manually checked the object counts in about 16,000 images generated with GPT Image 1.5. For each of 20 categories, we kept 50 images per count from 2 to 9, yielding 8,000 image–text pairs.</p>
+      <div class="switcher" data-switcher>
+        <div class="options" role="group" aria-label="Browse training images by category">
+          <button type="button" aria-controls="airplanes" aria-pressed="false">Airplanes</button>
+          <button type="button" aria-controls="apples" aria-pressed="true">Apples</button>
+          <button type="button" aria-controls="backpacks" aria-pressed="false">Backpacks</button>
+          <button type="button" aria-controls="gloves" aria-pressed="false">Baseball gloves</button>
+          <button type="button" aria-controls="bears" aria-pressed="false">Bears</button>
+        </div>
+        <div class="samples" id="airplanes" hidden>
+          <button type="button" class="enlarge" data-caption="2 airplanes" aria-label="Enlarge training example with 2 airplanes" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/airplanes-2.webp" alt="2 airplanes" width="900" height="900"><span>2 airplanes</span></button>
+          <button type="button" class="enlarge" data-caption="3 airplanes" aria-label="Enlarge training example with 3 airplanes" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/airplanes-3.webp" alt="3 airplanes" width="900" height="900"><span>3 airplanes</span></button>
+          <button type="button" class="enlarge" data-caption="5 airplanes" aria-label="Enlarge training example with 5 airplanes" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/airplanes-5.webp" alt="5 airplanes" width="900" height="900"><span>5 airplanes</span></button>
+          <button type="button" class="enlarge" data-caption="7 airplanes" aria-label="Enlarge training example with 7 airplanes" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/airplanes-7.webp" alt="7 airplanes" width="900" height="900"><span>7 airplanes</span></button>
+          <button type="button" class="enlarge" data-caption="9 airplanes" aria-label="Enlarge training example with 9 airplanes" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/airplanes-9.webp" alt="9 airplanes" width="900" height="900"><span>9 airplanes</span></button>
+        </div>
+        <div class="samples" id="apples">
+          <button type="button" class="enlarge" data-caption="2 apples" aria-label="Enlarge training example with 2 apples" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/apples-2.webp" alt="2 apples" width="900" height="900"><span>2 apples</span></button>
+          <button type="button" class="enlarge" data-caption="3 apples" aria-label="Enlarge training example with 3 apples" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/apples-3.webp" alt="3 apples" width="900" height="900"><span>3 apples</span></button>
+          <button type="button" class="enlarge" data-caption="5 apples" aria-label="Enlarge training example with 5 apples" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/apples-5.webp" alt="5 apples" width="900" height="900"><span>5 apples</span></button>
+          <button type="button" class="enlarge" data-caption="7 apples" aria-label="Enlarge training example with 7 apples" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/apples-7.webp" alt="7 apples" width="900" height="900"><span>7 apples</span></button>
+          <button type="button" class="enlarge" data-caption="9 apples" aria-label="Enlarge training example with 9 apples" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/apples-9.webp" alt="9 apples" width="900" height="900"><span>9 apples</span></button>
+        </div>
+        <div class="samples" id="backpacks" hidden>
+          <button type="button" class="enlarge" data-caption="2 backpacks" aria-label="Enlarge training example with 2 backpacks" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/backpacks-2.webp" alt="2 backpacks" width="900" height="900"><span>2 backpacks</span></button>
+          <button type="button" class="enlarge" data-caption="3 backpacks" aria-label="Enlarge training example with 3 backpacks" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/backpacks-3.webp" alt="3 backpacks" width="900" height="900"><span>3 backpacks</span></button>
+          <button type="button" class="enlarge" data-caption="5 backpacks" aria-label="Enlarge training example with 5 backpacks" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/backpacks-5.webp" alt="5 backpacks" width="900" height="900"><span>5 backpacks</span></button>
+          <button type="button" class="enlarge" data-caption="7 backpacks" aria-label="Enlarge training example with 7 backpacks" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/backpacks-7.webp" alt="7 backpacks" width="900" height="900"><span>7 backpacks</span></button>
+          <button type="button" class="enlarge" data-caption="9 backpacks" aria-label="Enlarge training example with 9 backpacks" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/backpacks-9.webp" alt="9 backpacks" width="900" height="900"><span>9 backpacks</span></button>
+        </div>
+        <div class="samples" id="gloves" hidden>
+          <button type="button" class="enlarge" data-caption="2 baseball gloves" aria-label="Enlarge training example with 2 baseball gloves" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/gloves-2.webp" alt="2 baseball gloves" width="900" height="900"><span>2 baseball gloves</span></button>
+          <button type="button" class="enlarge" data-caption="3 baseball gloves" aria-label="Enlarge training example with 3 baseball gloves" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/gloves-3.webp" alt="3 baseball gloves" width="900" height="900"><span>3 baseball gloves</span></button>
+          <button type="button" class="enlarge" data-caption="5 baseball gloves" aria-label="Enlarge training example with 5 baseball gloves" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/gloves-5.webp" alt="5 baseball gloves" width="900" height="900"><span>5 baseball gloves</span></button>
+          <button type="button" class="enlarge" data-caption="7 baseball gloves" aria-label="Enlarge training example with 7 baseball gloves" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/gloves-7.webp" alt="7 baseball gloves" width="900" height="900"><span>7 baseball gloves</span></button>
+          <button type="button" class="enlarge" data-caption="9 baseball gloves" aria-label="Enlarge training example with 9 baseball gloves" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/gloves-9.webp" alt="9 baseball gloves" width="900" height="900"><span>9 baseball gloves</span></button>
+        </div>
+        <div class="samples" id="bears" hidden>
+          <button type="button" class="enlarge" data-caption="2 bears" aria-label="Enlarge training example with 2 bears" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/bears-2.webp" alt="2 bears" width="900" height="900"><span>2 bears</span></button>
+          <button type="button" class="enlarge" data-caption="3 bears" aria-label="Enlarge training example with 3 bears" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/bears-3.webp" alt="3 bears" width="900" height="900"><span>3 bears</span></button>
+          <button type="button" class="enlarge" data-caption="5 bears" aria-label="Enlarge training example with 5 bears" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/bears-5.webp" alt="5 bears" width="900" height="900"><span>5 bears</span></button>
+          <button type="button" class="enlarge" data-caption="7 bears" aria-label="Enlarge training example with 7 bears" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/bears-7.webp" alt="7 bears" width="900" height="900"><span>7 bears</span></button>
+          <button type="button" class="enlarge" data-caption="9 bears" aria-label="Enlarge training example with 9 bears" aria-haspopup="dialog"><img loading="lazy" src="static/images/dataset/bears-9.webp" alt="9 bears" width="900" height="900"><span>9 bears</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section hero is-light" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Method</h2>
+      <p class="prose">We train low-rank updates to the attention layers of each image generator. The pretrained weights and text encoder stay frozen. At inference, a text prompt is all the fine-tuned model needs.</p>
+      <div class="pipeline">
+        <figure><button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge training diagram" data-caption="LoRA fine-tuning on SynCount8K"><img loading="lazy" src="static/images/training.webp" width="1245" height="705" alt="SynCount8K pairs train two low-rank matrices while the original weights remain frozen."></button>
+        <figcaption><strong>Training</strong>We optimize rank-16 LoRA weights with each model’s original training objective.</figcaption></figure>
+        <figure><button class="enlarge" type="button" aria-haspopup="dialog" aria-label="Enlarge inference diagram" data-caption="Inference with LoRA"><img loading="lazy" src="static/images/inference.webp" width="1200" height="705" alt="A photo of nine apples produces nine apples with the fine-tuned model."></button>
+        <figcaption><strong>Inference</strong>The model generates images without a counting network or an extra optimization loop.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="quantitative">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Quantitative results</h2>
+      <div class="results-sheet">
+        <button type="button" class="enlarge table-zoom" aria-haspopup="dialog" aria-label="Enlarge Table 1" data-caption="Count consistency and inference time">
+          <img alt="" src="static/images/table1.svg" width="412" height="151">
+        </button>
+        <!-- The vector graphic preserves the paper's typography. HTML cells expose the same data to screen readers and the editor. -->
+        <table class="paper-values">
+          <caption class="sr-only">Table 1. Count consistency and inference time.</caption>
+          <thead class="sr-only"><tr>
+            <th scope="col">Model</th>
+            <th scope="col">Seen accuracy (%) ↑</th><th scope="col">Seen MAE ↓</th>
+            <th scope="col">Zero-shot accuracy (%) ↑</th><th scope="col">Zero-shot MAE ↓</th>
+            <th scope="col">T2I-CompBench++ Single ↑</th><th scope="col">T2I-CompBench++ Multi ↑</th><th scope="col">T2I-CompBench++ Overall ↑</th>
+            <th scope="col">Time (s) ↓</th>
+          </tr></thead>
+          <tbody>
+            <tr style="--center-y:41.6424%"><th scope="row" class="sr-only">SDXL</th>
+              <td data-score="0" style="--center-x:33.3564%">24.19</td>
+              <td data-score="1" style="--center-x:41.2172%">3.32</td>
+              <td data-score="21" style="--center-x:49.0802%">20.94</td>
+              <td data-score="22" style="--center-x:57.4503%">7.90</td>
+              <td data-score="42" style="--center-x:66.5147%">0.626</td>
+              <td data-score="43" style="--center-x:75.0697%">0.502</td>
+              <td data-score="44" style="--center-x:84.0905%">0.540</td>
+              <td class="best" data-score="2" style="--center-x:94.3714%">3.1</td>
+            </tr>
+            <tr style="--center-y:48.9000%"><th scope="row" class="sr-only">CountGen [2]</th>
+              <td data-score="3" style="--center-x:33.3564%">47.75</td>
+              <td data-score="4" style="--center-x:41.2172%">1.53</td>
+              <td data-score="24" style="--center-x:49.0802%">31.81</td>
+              <td data-score="25" style="--center-x:57.4503%">3.95</td>
+              <td class="best" data-score="45" style="--center-x:66.5147%">0.683</td>
+              <td data-score="46" style="--center-x:75.0697%">0.489</td>
+              <td data-score="47" style="--center-x:84.0905%">0.547</td>
+              <td data-score="5" style="--center-x:94.3714%">29.3</td>
+            </tr>
+            <tr style="--center-y:56.1576%"><th scope="row" class="sr-only">SDXL w/ LoRA (Ours)</th>
+              <td class="best" data-score="6" style="--center-x:33.3564%">49.69</td>
+              <td class="best" data-score="7" style="--center-x:41.2172%">0.73</td>
+              <td class="best" data-score="27" style="--center-x:49.0802%">34.75</td>
+              <td class="best" data-score="28" style="--center-x:57.4503%">1.81</td>
+              <td class="best" data-score="48" style="--center-x:66.5147%">0.683</td>
+              <td class="best" data-score="49" style="--center-x:75.0697%">0.537</td>
+              <td class="best" data-score="50" style="--center-x:84.0905%">0.581</td>
+              <td data-score="8" style="--center-x:94.3714%">5.1</td>
+            </tr>
+            <tr style="--center-y:66.7278%"><th scope="row" class="sr-only">FLUX.2 Klein</th>
+              <td data-score="9" style="--center-x:33.3564%">54.25</td>
+              <td data-score="10" style="--center-x:41.2172%">0.74</td>
+              <td data-score="30" style="--center-x:49.0802%">47.31</td>
+              <td data-score="31" style="--center-x:57.4503%">1.55</td>
+              <td data-score="51" style="--center-x:66.5147%">0.770</td>
+              <td data-score="52" style="--center-x:75.0697%">0.696</td>
+              <td data-score="53" style="--center-x:84.0905%">0.719</td>
+              <td class="best" data-score="11" style="--center-x:94.3714%">20.6</td>
+            </tr>
+            <tr style="--center-y:73.9854%"><th scope="row" class="sr-only">FLUX.2 Klein w/ LoRA (Ours)</th>
+              <td class="best" data-score="12" style="--center-x:33.3564%">62.81</td>
+              <td class="best" data-score="13" style="--center-x:41.2172%">0.51</td>
+              <td class="best" data-score="33" style="--center-x:49.0802%">57.13</td>
+              <td class="best" data-score="34" style="--center-x:57.4503%">0.94</td>
+              <td class="best" data-score="54" style="--center-x:66.5147%">0.793</td>
+              <td class="best" data-score="55" style="--center-x:75.0697%">0.761</td>
+              <td class="best" data-score="56" style="--center-x:84.0905%">0.770</td>
+              <td data-score="14" style="--center-x:94.3714%">21.0</td>
+            </tr>
+            <tr style="--center-y:84.5556%"><th scope="row" class="sr-only">Qwen-Image</th>
+              <td data-score="15" style="--center-x:33.3564%">79.25</td>
+              <td data-score="16" style="--center-x:41.2172%">0.23</td>
+              <td data-score="36" style="--center-x:49.0802%">66.00</td>
+              <td data-score="37" style="--center-x:57.4503%">0.58</td>
+              <td class="best" data-score="57" style="--center-x:66.5147%">0.842</td>
+              <td data-score="58" style="--center-x:75.0697%">0.808</td>
+              <td data-score="59" style="--center-x:84.0905%">0.819</td>
+              <td class="best" data-score="17" style="--center-x:94.3714%">20.0</td>
+            </tr>
+            <tr style="--center-y:91.8132%"><th scope="row" class="sr-only">Qwen-Image w/ LoRA (Ours)</th>
+              <td class="best" data-score="18" style="--center-x:33.3564%">83.44</td>
+              <td class="best" data-score="19" style="--center-x:41.2172%">0.18</td>
+              <td class="best" data-score="39" style="--center-x:49.0802%">68.87</td>
+              <td class="best" data-score="40" style="--center-x:57.4503%">0.49</td>
+              <td data-score="60" style="--center-x:66.5147%">0.841</td>
+              <td class="best" data-score="61" style="--center-x:75.0697%">0.817</td>
+              <td class="best" data-score="62" style="--center-x:84.0905%">0.824</td>
+              <td data-score="20" style="--center-x:94.3714%">21.1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Counting multiple categories</h2>
+      <p class="prose">Each training prompt specifies a count for one category. Can a model trained this way handle several counts in one scene? These prompts come from the Multi subset of T2I-CompBench++.</p>
+      <figure class="multi">
+        <figcaption>“four candles and four butterflies”</figcaption>
+        <div class="model-grid">
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="FLUX.2 Klein · “four candles and four butterflies”" aria-label="Enlarge FLUX.2 Klein, incorrect counts"><span class="photo"><img loading="lazy" src="static/images/multi/candles-flux-base.webp" alt="four candles and four butterflies — FLUX.2 Klein" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/cross-1.webp" style="width:30.329%;left:84.734%;top:-14.164%" width="175" height="175"></span><span>FLUX.2 Klein</span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="FLUX.2 Klein + LoRA · “four candles and four butterflies”" aria-label="Enlarge FLUX.2 Klein + LoRA, correct counts"><span class="photo"><img loading="lazy" src="static/images/multi/candles-flux-lora.webp" alt="four candles and four butterflies — FLUX.2 Klein + LoRA" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/check-1.webp" style="width:25.561%;left:83.923%;top:-20.653%" width="148" height="234"></span><span>FLUX.2 Klein <em>+ LoRA</em></span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="Qwen-Image · “four candles and four butterflies”" aria-label="Enlarge Qwen-Image, incorrect counts"><span class="photo"><img loading="lazy" src="static/images/multi/candles-qwen-base.webp" alt="four candles and four butterflies — Qwen-Image" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/cross-2.webp" style="width:30.435%;left:82.942%;top:-13.493%" width="175" height="175"></span><span>Qwen-Image</span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="Qwen-Image + LoRA · “four candles and four butterflies”" aria-label="Enlarge Qwen-Image + LoRA, correct counts"><span class="photo"><img loading="lazy" src="static/images/multi/candles-qwen-lora.webp" alt="four candles and four butterflies — Qwen-Image + LoRA" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/check-2.webp" style="width:25.739%;left:83.985%;top:-20.797%" width="148" height="234"></span><span>Qwen-Image <em>+ LoRA</em></span></button>
+        </div>
+      </figure>
+      <figure class="multi">
+        <figcaption>“a microphone, three breads, and two camels entertained the audience”</figcaption>
+        <div class="model-grid">
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="FLUX.2 Klein · “a microphone, three breads, and two camels entertained the audience”" aria-label="Enlarge FLUX.2 Klein, incorrect counts"><span class="photo"><img loading="lazy" src="static/images/multi/camels-flux-base.webp" alt="a microphone, three breads, and two camels entertained the audience — FLUX.2 Klein" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/cross-3.webp" style="width:30.488%;left:83.435%;top:-15.258%" width="175" height="175"></span><span>FLUX.2 Klein</span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="FLUX.2 Klein + LoRA · “a microphone, three breads, and two camels entertained the audience”" aria-label="Enlarge FLUX.2 Klein + LoRA, correct counts"><span class="photo"><img loading="lazy" src="static/images/multi/camels-flux-lora.webp" alt="a microphone, three breads, and two camels entertained the audience — FLUX.2 Klein + LoRA" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/check-3.webp" style="width:25.829%;left:87.420%;top:-21.393%" width="148" height="235"></span><span>FLUX.2 Klein <em>+ LoRA</em></span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="Qwen-Image · “a microphone, three breads, and two camels entertained the audience”" aria-label="Enlarge Qwen-Image, incorrect counts"><span class="photo"><img loading="lazy" src="static/images/multi/camels-qwen-base.webp" alt="a microphone, three breads, and two camels entertained the audience — Qwen-Image" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/cross-4.webp" style="width:29.915%;left:81.353%;top:-12.920%" width="175" height="175"></span><span>Qwen-Image</span></button>
+          <button class="enlarge" type="button" aria-haspopup="dialog" data-caption="Qwen-Image + LoRA · “a microphone, three breads, and two camels entertained the audience”" aria-label="Enlarge Qwen-Image + LoRA, correct counts"><span class="photo"><img loading="lazy" src="static/images/multi/camels-qwen-lora.webp" alt="a microphone, three breads, and two camels entertained the audience — Qwen-Image + LoRA" width="900" height="900"><img aria-hidden="true" alt="" class="paper-mark" src="static/images/multi/check-4.webp" style="width:25.606%;left:85.799%;top:-18.959%" width="148" height="234"></span><span>Qwen-Image <em>+ LoRA</em></span></button>
+        </div>
+      </figure>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container has-text-centered">
+      <p>Website adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+      <p>Website design licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="view-header">
+      <h2 class="title" id="view-title"></h2>
+      <button class="close-view" aria-label="Close" type="button" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div id="view-body"></div>
+  </dialog>
+  <template id="paper-overview">
+    <article class="reading">
+      <p class="byline">Shuntaro Tokuda · Yusuke Matsui<br>The University of Tokyo · Data4VFM Workshop at WACV 2027</p>
+      <h3>Abstract</h3>
+      <div class="paper-abstract"></div>
+    </article>
+  </template>
+</body>
+</html>
