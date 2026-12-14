@@ -1,0 +1,19 @@
+SynCount8K website design
+
+The website design adapts Eliahu Horwitz’s Academic Project Page Template,
+which is based on the Nerfies project page.
+
+Academic Project Page Template
+https://github.com/eliahuhorwitz/Academic-project-page-template
+
+Nerfies
+https://nerfies.github.io/
+
+The adapted design is available under the Creative Commons Attribution-
+ShareAlike 4.0 International license (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes include the image galleries, interactive comparisons and results table.
+
+This notice applies only to the website design. Bulma and Inter retain their
+respective licenses in static/css/LICENSE.txt and static/fonts/OFL.txt.
