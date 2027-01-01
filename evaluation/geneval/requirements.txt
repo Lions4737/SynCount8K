@@ -1,0 +1,15 @@
+# Direct evaluator dependencies from the existing research setup.
+# Install the matching CUDA-enabled torch/torchvision first. MMDetection 2.x and
+# mmcv-full require native CUDA ops; this is a separate environment from training.
+numpy<2
+pandas
+Pillow
+scipy
+open-clip-torch
+clip-benchmark
+einops
+pytorch-lightning
+opencv-python-headless<5
+mmcv-full==1.7.1
+mmdet==2.28.2
+mmengine

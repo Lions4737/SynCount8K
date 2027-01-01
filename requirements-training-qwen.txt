@@ -1,0 +1,20 @@
+# Separate Qwen-Image environment; package versions/source from the local run.
+# Install a CUDA-compatible PyTorch wheel for your machine; original CUDA was 12.9.
+# A clean install and GPU smoke test are still pending.
+torch==2.8.0
+torchvision==0.23.0
+diffusers @ git+https://github.com/huggingface/diffusers.git@4c77dcdbac6c75c8a1fdfaa1657c70f8930c8f3e
+transformers==5.10.2
+accelerate==1.13.0
+peft==0.19.1
+datasets==4.8.5
+huggingface-hub==1.17.0
+numpy==2.4.6
+safetensors==0.8.0rc1
+Pillow
+packaging
+tqdm
+ftfy
+Jinja2
+sentencepiece
+protobuf

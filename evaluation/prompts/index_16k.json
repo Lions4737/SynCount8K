@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "release_evaluation_decision": "Author selected 16000 image jobs each for seen and zero-shot; source captions/order/relative paths remain unchanged.",
+  "fields": [
+    "record_index",
+    "prompt",
+    "int_number",
+    "object",
+    "count_word",
+    "idx",
+    "image_relpath"
+  ],
+  "record_index_base": 0,
+  "canonical_input_format": "original JSON array; the CSV files are spreadsheet copies, not new samplers",
+  "manifests": [
+    {
+      "split": "seen",
+      "source_json": "generation/prompts/generated_img_countgen_style_prompts_16k_idx.json",
+      "source_sha256": "0814a3119f216384c0a2517c849377dac77f44a204d32ae1a12f6e3c81866eb0",
+      "csv": "evaluation/prompts/seen_16k.csv",
+      "csv_sha256": "d281b321cb63f91e352430889b1bed1c550d8b982d9c8a5beda7ec5b21cb009e",
+      "csv_encoding": "UTF-8 with BOM",
+      "records": 16000,
+      "image_jobs": 16000,
+      "images_per_record": 1,
+      "classes": [
+        "airplane",
+        "apple",
+        "backpack",
+        "baseball glove",
+        "bear",
+        "bird",
+        "bowl",
+        "car",
+        "cat",
+        "cell phone",
+        "clock",
+        "cow",
+        "cup",
+        "dog",
+        "donut",
+        "elephant",
+        "horse",
+        "sheep",
+        "sports ball",
+        "tie"
+      ],
+      "class_count_cells": 160,
+      "records_per_class_count": 100,
+      "counts": {
+        "2": 2000,
+        "3": 2000,
+        "4": 2000,
+        "5": 2000,
+        "6": 2000,
+        "7": 2000,
+        "8": 2000,
+        "9": 2000
+      },
+      "index_values": "000–099 per class/count cell",
+      "unique_image_paths": 16000,
+      "unique_caption_strings": 640,
+      "scene_histogram": {
+        "on the grass": 2707,
+        "on the ground": 2580,
+        "none": 7992,
+        "on the road": 2721
+      },
+      "photo_prefix_records": 16000,
+      "on_the_street_records": 0,
+      "in_the_street_records": 0,
+      "preserved_fields": [
+        "prompt",
+        "int_number",
+        "object",
+        "count_word",
+        "idx",
+        "image_relpath"
+      ],
+      "validation": {
+        "required_fields_present": true,
+        "unique_image_paths": true,
+        "balanced_20_classes_8_counts_100_jobs": true,
+        "csv_roundtrip_original_records_and_order": true,
+        "source_bytes_unchanged": true
+      }
+    },
+    {
+      "split": "zero_shot",
+      "source_json": "generation/prompts/generated_img_countgen_style_prompts_16k_idx_zeroshot_no_photo_of_park_street_table.json",
+      "source_sha256": "1403c11cb6f954c31e1ac0d90ee3ebdac3ca6c32ef6a28077ad7a288e6088e17",
+      "csv": "evaluation/prompts/zero_shot_16k.csv",
+      "csv_sha256": "fdc173eece543388f0b8bd747a84919ecba5a16a1f4c86a310bd734f1983ff19",
+      "csv_encoding": "UTF-8 with BOM",
+      "records": 16000,
+      "image_jobs": 16000,
+      "images_per_record": 1,
+      "classes": [
+        "bananas",
+        "bicycles",
+        "boats",
+        "books",
+        "buses",
+        "cakes",
+        "camels",
+        "chairs",
+        "chickens",
+        "giraffes",
+        "laptops",
+        "motorcycles",
+        "oranges",
+        "pigs",
+        "pizzas",
+        "sandwiches",
+        "sofas",
+        "trains",
+        "vases",
+        "zebras"
+      ],
+      "class_count_cells": 160,
+      "records_per_class_count": 100,
+      "counts": {
+        "2": 2000,
+        "3": 2000,
+        "4": 2000,
+        "5": 2000,
+        "6": 2000,
+        "7": 2000,
+        "8": 2000,
+        "9": 2000
+      },
+      "index_values": "000–099 per class/count cell",
+      "unique_image_paths": 16000,
+      "unique_caption_strings": 640,
+      "scene_histogram": {
+        "in the park": 2707,
+        "on the table": 2580,
+        "none": 7992,
+        "on the street": 2721
+      },
+      "photo_prefix_records": 0,
+      "on_the_street_records": 2721,
+      "in_the_street_records": 0,
+      "preserved_fields": [
+        "prompt",
+        "int_number",
+        "object",
+        "count_word",
+        "idx",
+        "image_relpath"
+      ],
+      "validation": {
+        "required_fields_present": true,
+        "unique_image_paths": true,
+        "balanced_20_classes_8_counts_100_jobs": true,
+        "csv_roundtrip_original_records_and_order": true,
+        "source_bytes_unchanged": true
+      },
+      "wording_note": "The original zero-shot JSON uses on the street. It is preserved exactly rather than changed to the manuscript wording in the street."
+    }
+  ],
+  "legacy_1600_files": [
+    "evaluation/prompts/seen.json",
+    "evaluation/prompts/unseen.json",
+    "evaluation/prompts/unseen_context.json"
+  ]
+}

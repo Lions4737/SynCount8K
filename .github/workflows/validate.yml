@@ -1,0 +1,25 @@
+name: Validate release code
+on:
+  push:
+  pull_request:
+jobs:
+  cpu-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test CPU utilities
+        run: python -m unittest discover -s tests -v
+      - name: Compile Python sources
+        run: python -m compileall -q scripts training generation evaluation
+      - name: Check shell syntax
+        run: |
+          for script in scripts/train_*.sh; do bash -n "$script"; done
+          bash -n evaluation/geneval/run.sh
+      - name: Check research entry-point help without ML imports
+        run: |
+          python -S generation/generate_SDXL_lora_synthesis_park_street_table.py --help
+          python -S generation/generate_FLUX2_klein_countgen_zeroshot_park_street_table.py --help
+          python -S generation/generate_Qwen_Image_countgen_zeroshot.py --help

@@ -1,0 +1,10 @@
+# Original native FLUX.2 baseline package versions from flux2/pyproject.toml.
+# Keep this environment separate from the Diffusers LoRA generation environment.
+torch==2.8.0
+torchvision==0.23.0
+einops==0.8.1
+transformers==4.56.1
+safetensors==0.4.5
+accelerate==1.12.0
+Pillow
+tqdm
