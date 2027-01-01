@@ -1,0 +1,10 @@
+# Preserve whitespace inside original upstream string literals/docstrings.
+# Exact source bytes are archived separately; Python ASTs remain unchanged.
+UniDet_eval/experts/obj_detection/unidet/config.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/data/datasets/inst_categories.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/data/datasets/scannet.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/data/datasets/viper.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/evaluation/multi_dataset_evaluator.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/evaluation/oideval.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/modeling/roi_heads/custom_fast_rcnn.py whitespace=-blank-at-eol
+UniDet_eval/experts/obj_detection/unidet/modeling/roi_heads/multi_dataset_fast_rcnn.py whitespace=-blank-at-eol

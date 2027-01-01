@@ -1,0 +1,7 @@
+# The included exploratory script uses YOLOv8x, not the paper's YOLOv11/CountGD.
+ultralytics
+inflect
+numpy
+pandas
+matplotlib
+seaborn

@@ -1,0 +1,909 @@
+{
+  "research_sources_are_archived_outside_git": true,
+  "entries": [
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL.py",
+      "source_sha256": "c889111950c8dd72dd6cf603ad353de4b7d0b17f34daf6f22c24e0ab54fc0ad3",
+      "release_path": "generation/generate_SDXL.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "generated_img_SDXL_vanilla"
+      ],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "14f4293c1cb6ec9294f6ffcbaec56c530029a1b5e19051d5eac7b4e97b6ba6a0"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_lora_countgen.py",
+      "source_sha256": "cb496499b692c6f938ef1cef0ee371f0b60a771c74fc7c45663824beff6ca1fb",
+      "release_path": "generation/generate_SDXL_lora_countgen.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_16k_idx.json",
+        "lora/outputs/lora_sdxl_gpt-image-1.5_800_fixedlr_ablation",
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "generated_img_SDXL_lora_countgen_style_16k"
+      ],
+      "environment_options": [
+        "SDXL_BATCH_SIZE",
+        "SDXL_GUIDANCE_SCALE",
+        "SDXL_LORA_DIR",
+        "SDXL_LORA_SCALE",
+        "SDXL_LORA_WEIGHT_NAME",
+        "SDXL_MAX_PROMPTS",
+        "SDXL_OUTPUT_ROOT",
+        "SDXL_PROMPT_JSON",
+        "SDXL_SEED",
+        "SDXL_START_INDEX",
+        "SDXL_STEPS",
+        "SDXL_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "f5d4e0d00d34ca88c9e367ecc7f94c1212bcd330d2e4c789f6c07314db0db150"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_countgen_zeroshot_park_street_table.py",
+      "source_sha256": "09bcf60bb47452e5562e2e61b44dd97994c6089bf590f9a79912c2cd0af676b6",
+      "release_path": "generation/generate_SDXL_countgen_zeroshot_park_street_table.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "generated_img_SDXL_countgen_style_1.6k_zeroshot_no_photo_of_park_street_table"
+      ],
+      "environment_options": [
+        "SDXL_BATCH_SIZE",
+        "SDXL_GUIDANCE_SCALE",
+        "SDXL_MAX_PROMPTS",
+        "SDXL_OUTPUT_ROOT",
+        "SDXL_PROMPT_JSON",
+        "SDXL_START_INDEX",
+        "SDXL_STEPS",
+        "SDXL_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "668dccce98afcf643e634b5eb1fa8d981f2ed818661aa6358a44a265bb5e2e69"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_lora_synthesis_park_street_table.py",
+      "source_sha256": "8162992d74fc55344081ba20dcc44f5794bd21c2dbaa710b70a5124c0e34439b",
+      "release_path": "generation/generate_SDXL_lora_synthesis_park_street_table.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        "lora/outputs/lora_sdxl_synthesis_gpt-image-1.5_8000_fixedlr",
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "generated_img_SDXL_lora_countgen_style_1.6k_zeroshot_no_photo_of_park_street_table"
+      ],
+      "environment_options": [
+        "SDXL_BATCH_SIZE",
+        "SDXL_GUIDANCE_SCALE",
+        "SDXL_LORA_DIR",
+        "SDXL_LORA_SCALE",
+        "SDXL_LORA_WEIGHT_NAME",
+        "SDXL_MAX_PROMPTS",
+        "SDXL_OUTPUT_ROOT",
+        "SDXL_PROMPT_JSON",
+        "SDXL_START_INDEX",
+        "SDXL_STEPS",
+        "SDXL_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "14c5fde83d26232d5a7c54710d12ee94cd39550286b53abad74bf0cfa0425c21"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_klein_vanilla.py",
+      "source_sha256": "3cd4b5934b2153df30896903abbf7a741a938778168edad1fc4b0da437c26e73",
+      "release_path": "generation/generate_FLUX2_klein_vanilla.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "generated_img_FLUX2_klein_9b_base_vanilla"
+      ],
+      "environment_options": [
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_MODEL",
+        "FLUX2_KLEIN_OUTPUT_ROOT",
+        "FLUX2_NUM_IMAGES_PER_CLASS",
+        "FLUX2_SEED",
+        "FLUX2_STEPS",
+        "FLUX2_WIDTH"
+      ],
+      "native_flux": true,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "2ccdc4f04da5bdfa7605ee5c26de9c33d9245281844e246f2ff1951d3c04f377"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_klein_countgen_zeroshot.py",
+      "source_sha256": "aafe466f6da2fdcdda6451ad55bc2a42a50686909c45f46ef3599e3f2f84d10a",
+      "release_path": "generation/generate_FLUX2_klein_countgen_zeroshot.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of.json",
+        "generated_img_FLUX2_klein_9b_base_countgen_style_1.6k_zeroshot_no_photo_of"
+      ],
+      "environment_options": [
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_MODEL",
+        "FLUX2_KLEIN_OUTPUT_ROOT",
+        "FLUX2_MAX_PROMPTS",
+        "FLUX2_PROMPT_JSON",
+        "FLUX2_SEED",
+        "FLUX2_START_INDEX",
+        "FLUX2_STEPS",
+        "FLUX2_TIMING_CSV",
+        "FLUX2_WIDTH"
+      ],
+      "native_flux": true,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "50425c17776ff3f7b7ebbf63e9a13d5bf28fbb48f07e4173739848f33f5f553f"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_klein_countgen_zeroshot_park_street_table.py",
+      "source_sha256": "f4ab1618b70a57a82086a8a9eb772cbdfc0c0b56b66127bed1d1d1bf1d91cdce",
+      "release_path": "generation/generate_FLUX2_klein_countgen_zeroshot_park_street_table.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        "generated_img_FLUX2_klein_9b_base_countgen_style_1.6k_zeroshot_no_photo_of_park_street_table"
+      ],
+      "environment_options": [
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_MODEL",
+        "FLUX2_KLEIN_OUTPUT_ROOT",
+        "FLUX2_MAX_PROMPTS",
+        "FLUX2_PROMPT_JSON",
+        "FLUX2_SEED",
+        "FLUX2_START_INDEX",
+        "FLUX2_STEPS",
+        "FLUX2_TIMING_CSV",
+        "FLUX2_WIDTH"
+      ],
+      "native_flux": true,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "6f640866e6543140cf8dc21403b6cc1ccf4ef96f78fb0d4fb75d50e0bd5a1f44"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_klein_lora_countgen_zeroshot_park_street_table.py",
+      "source_sha256": "c48d23d0963b7a437c77747ceff81dc81eab3e5e2eda1fc4d8f1476f439f9946",
+      "release_path": "generation/generate_FLUX2_klein_lora_countgen_zeroshot_park_street_table.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        "lora/outputs/lora_flux2_klein_base_9b_t2i_gpt-image-1.5_8000",
+        "generated_img_FLUX2_klein_9b_lora_countgen_style_1.6k_zeroshot_no_photo_of_park_street_table"
+      ],
+      "environment_options": [
+        "FLUX2_BASE_MODEL_SNAPSHOT",
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_LORA_DIR",
+        "FLUX2_KLEIN_LORA_SCALE",
+        "FLUX2_KLEIN_LORA_WEIGHT_NAME",
+        "FLUX2_KLEIN_OUTPUT_ROOT",
+        "FLUX2_MAX_PROMPTS",
+        "FLUX2_PROMPT_JSON",
+        "FLUX2_SEED",
+        "FLUX2_START_INDEX",
+        "FLUX2_STEPS",
+        "FLUX2_TIMING_CSV",
+        "FLUX2_WIDTH"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "c7250e4e364c93f5e15577e6e03945af1b45912089e6956fb11af51c7c3e1aa0"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_klein_lora_seen_vanilla_style.py",
+      "source_sha256": "e4bb96e027568858c4c34a28670f0e1237aadd3f75c5e28a0329427e19c7e687",
+      "release_path": "generation/generate_FLUX2_klein_lora_seen_vanilla_style.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "generated_img_FLUX2_klein_9b_lora_seen_vanilla_style",
+        "lora/outputs/lora_flux2_klein_base_9b_t2i_gpt-image-1.5_8000"
+      ],
+      "environment_options": [
+        "FLUX2_BASE_MODEL_SNAPSHOT",
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_LORA_DIR",
+        "FLUX2_KLEIN_LORA_SCALE",
+        "FLUX2_KLEIN_LORA_WEIGHT_NAME",
+        "FLUX2_KLEIN_OUTPUT_ROOT",
+        "FLUX2_MAX_PROMPTS",
+        "FLUX2_SEED",
+        "FLUX2_START_INDEX",
+        "FLUX2_STEPS",
+        "FLUX2_TIMING_CSV",
+        "FLUX2_WIDTH"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "53c5691c1ed0351e4f9ba4741001404c7e390919a815db5ff602f4aa1961ec01"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_Qwen_Image_countgen_zeroshot.py",
+      "source_sha256": "1dd664faed8271d7f578577c43a3c832e5530546992ab11824974c8d59b3a105",
+      "release_path": "generation/generate_Qwen_Image_countgen_zeroshot.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "relative generated-image output defaults relocated under ignored outputs/"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of.json",
+        "generated_img_Qwen_Image_countgen_style_1.6k_zeroshot_no_photo_of"
+      ],
+      "environment_options": [
+        "QWEN_IMAGE_GUIDANCE_SCALE",
+        "QWEN_IMAGE_HEIGHT",
+        "QWEN_IMAGE_LORA_ADAPTER_NAME",
+        "QWEN_IMAGE_LORA_DIR",
+        "QWEN_IMAGE_LORA_WEIGHT_NAME",
+        "QWEN_IMAGE_MAX_PROMPTS",
+        "QWEN_IMAGE_MAX_SEQUENCE_LENGTH",
+        "QWEN_IMAGE_MODEL_ID",
+        "QWEN_IMAGE_MODEL_SNAPSHOT",
+        "QWEN_IMAGE_OUTPUT_ROOT",
+        "QWEN_IMAGE_PROMPT_JSON",
+        "QWEN_IMAGE_SEED",
+        "QWEN_IMAGE_START_INDEX",
+        "QWEN_IMAGE_STEPS",
+        "QWEN_IMAGE_TIMING_CSV",
+        "QWEN_IMAGE_WIDTH"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "a106d11a1b4aec83e3879bd5887cba24411b8564fde4a328e6de45c0ffb81515"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_geneval.py",
+      "source_sha256": "b3d5208c4d1d4e94c51e67701be03af7e5a45dabcc9eb938e79be52fb9dd8b14",
+      "release_path": "generation/generate_SDXL_geneval.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "geneval/prompts/evaluation_metadata.jsonl",
+        "geneval/outputs/sdxl"
+      ],
+      "environment_options": [
+        "GENEVAL_MAX_PROMPTS",
+        "GENEVAL_METADATA_FILE",
+        "GENEVAL_N_SAMPLES",
+        "GENEVAL_OUTPUT_DIR",
+        "GENEVAL_START_INDEX",
+        "GENEVAL_TAG_FILTER",
+        "GENEVAL_TIMING_CSV",
+        "SDXL_BASE_MODEL_SNAPSHOT",
+        "SDXL_GUIDANCE_SCALE",
+        "SDXL_HEIGHT",
+        "SDXL_LORA_DIR",
+        "SDXL_LORA_SCALE",
+        "SDXL_LORA_WEIGHT_NAME",
+        "SDXL_SEED",
+        "SDXL_STEPS",
+        "SDXL_WIDTH"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "dd838d41ca260cab6f8a6c02ae414d906e9c3419b8567e4d890d2e4529d53ebf"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_FLUX2_geneval.py",
+      "source_sha256": "a4102ca5b13321ec8a213a546e4368f2123ed87c4917dbcd461bb1c24fcfdd48",
+      "release_path": "generation/generate_FLUX2_geneval.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "geneval/prompts/evaluation_metadata.jsonl",
+        "geneval/outputs/flux2"
+      ],
+      "environment_options": [
+        "FLUX2_BASE_MODEL_SNAPSHOT",
+        "FLUX2_GUIDANCE_SCALE",
+        "FLUX2_HEIGHT",
+        "FLUX2_KLEIN_LORA_DIR",
+        "FLUX2_KLEIN_LORA_SCALE",
+        "FLUX2_KLEIN_LORA_WEIGHT_NAME",
+        "FLUX2_SEED",
+        "FLUX2_STEPS",
+        "FLUX2_WIDTH",
+        "GENEVAL_MAX_PROMPTS",
+        "GENEVAL_METADATA_FILE",
+        "GENEVAL_N_SAMPLES",
+        "GENEVAL_OUTPUT_DIR",
+        "GENEVAL_START_INDEX",
+        "GENEVAL_TAG_FILTER",
+        "GENEVAL_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "b9048a31d8c7b0e942d7ad69ce4de8f7ad0270af49fe86f548ac0098681430ad"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_Qwen_Image_geneval.py",
+      "source_sha256": "668f584d6fd265b02d039806176896edcae1c4e18e36546e58c04b6d2dff073b",
+      "release_path": "generation/generate_Qwen_Image_geneval.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "geneval/prompts/evaluation_metadata.jsonl",
+        "geneval/outputs/qwen_image"
+      ],
+      "environment_options": [
+        "GENEVAL_MAX_PROMPTS",
+        "GENEVAL_METADATA_FILE",
+        "GENEVAL_N_SAMPLES",
+        "GENEVAL_OUTPUT_DIR",
+        "GENEVAL_START_INDEX",
+        "GENEVAL_TAG_FILTER",
+        "GENEVAL_TIMING_CSV",
+        "QWEN_IMAGE_GUIDANCE_SCALE",
+        "QWEN_IMAGE_HEIGHT",
+        "QWEN_IMAGE_LORA_ADAPTER_NAME",
+        "QWEN_IMAGE_LORA_DIR",
+        "QWEN_IMAGE_LORA_WEIGHT_NAME",
+        "QWEN_IMAGE_MAX_SEQUENCE_LENGTH",
+        "QWEN_IMAGE_MODEL_ID",
+        "QWEN_IMAGE_MODEL_SNAPSHOT",
+        "QWEN_IMAGE_SEED",
+        "QWEN_IMAGE_STEPS",
+        "QWEN_IMAGE_WIDTH"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "32f6534511b0f6c36bdf9f0cce39105cf2d6a7c6d0f7cfe9975dde3a36f519cd"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SD14_lora_countgen.py",
+      "source_sha256": "182f6c52e7e3a0bb5cdb7cbe0de8b415efe31b7d702c5af6e9d18b7bc0c49214",
+      "release_path": "generation/generate_SD14_lora_countgen.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx.json",
+        "generated_img_SD14_lora_countgen_style_1.6k_idx",
+        "lora/outputs/lora_sd14_synthesis_gpt-image-1.5_8000",
+        ".cache/hf/hub/models--CompVis--stable-diffusion-v1-4/snapshots"
+      ],
+      "environment_options": [
+        "SD14_BATCH_SIZE",
+        "SD14_GUIDANCE_SCALE",
+        "SD14_LORA_DIR",
+        "SD14_LORA_SCALE",
+        "SD14_LORA_WEIGHT_NAME",
+        "SD14_MAX_PROMPTS",
+        "SD14_OUTPUT_ROOT",
+        "SD14_PROMPT_JSON",
+        "SD14_SEED",
+        "SD14_SNAPSHOT",
+        "SD14_START_INDEX",
+        "SD14_STEPS",
+        "SD14_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "9d54937ddd0fe3d5eb6fa3552d0e11d436fd8d62e74b9eb7f44f7c2984957acc"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SD14_vanilla_countgen.py",
+      "source_sha256": "1611c0348c3de00ed2e03e66df642225efa32906a871fe069dc823ea59e84fc0",
+      "release_path": "generation/generate_SD14_vanilla_countgen.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        "generated_img_SD14_vanilla_countgen_style_1.6k_idx_zeroshot_no_photo_of_park_street_table",
+        ".cache/hf/hub/models--CompVis--stable-diffusion-v1-4/snapshots"
+      ],
+      "environment_options": [
+        "SD14_BATCH_SIZE",
+        "SD14_GUIDANCE_SCALE",
+        "SD14_MAX_PROMPTS",
+        "SD14_OUTPUT_ROOT",
+        "SD14_PROMPT_JSON",
+        "SD14_SEED",
+        "SD14_SNAPSHOT",
+        "SD14_START_INDEX",
+        "SD14_STEPS",
+        "SD14_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "47e8b066a8c24c1b8f6473385ee5a25f983c9c06ce86232aacc913148121a05f"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_turbo_lora_countgen.py",
+      "source_sha256": "4e16aff3b53187b6328cc8179f67a87512c84e49b76e55e1f6cae8036acd9b39",
+      "release_path": "generation/generate_SDXL_turbo_lora_countgen.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx.json",
+        "generated_img_SDXL_turbo_lora_countgen_style_1.6k_idx",
+        "lora/outputs/lora_sdxlturbo_synthesis_gpt-image-1.5_8000",
+        ".cache/hf/hub/models--stabilityai--sdxl-turbo/snapshots"
+      ],
+      "environment_options": [
+        "SDXL_TURBO_BATCH_SIZE",
+        "SDXL_TURBO_GUIDANCE_SCALE",
+        "SDXL_TURBO_LORA_DIR",
+        "SDXL_TURBO_LORA_SCALE",
+        "SDXL_TURBO_LORA_WEIGHT_NAME",
+        "SDXL_TURBO_MAX_PROMPTS",
+        "SDXL_TURBO_OUTPUT_ROOT",
+        "SDXL_TURBO_PROMPT_JSON",
+        "SDXL_TURBO_SEED",
+        "SDXL_TURBO_SNAPSHOT",
+        "SDXL_TURBO_START_INDEX",
+        "SDXL_TURBO_STEPS",
+        "SDXL_TURBO_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "80e9f039a27658303b32a4fb5dc381039a05a813160472c5ec211c2e0a782c4e"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_turbo_lora_countgen_ckpt2000.py",
+      "source_sha256": "a1162c5e62d1f2b532de02effb2ccca5e9f76a5933cb09d6c1ff8f4157f26412",
+      "release_path": "generation/generate_SDXL_turbo_lora_countgen_ckpt2000.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx.json",
+        "generated_img_SDXL_turbo_lora_countgen_style_1.6k_idx_ckpt2000",
+        "lora/outputs/lora_sdxlturbo_synthesis_gpt-image-1.5_8000/checkpoint-2000",
+        ".cache/hf/hub/models--stabilityai--sdxl-turbo/snapshots"
+      ],
+      "environment_options": [
+        "SDXL_TURBO_BATCH_SIZE",
+        "SDXL_TURBO_GUIDANCE_SCALE",
+        "SDXL_TURBO_LORA_DIR",
+        "SDXL_TURBO_LORA_SCALE",
+        "SDXL_TURBO_LORA_WEIGHT_NAME",
+        "SDXL_TURBO_MAX_PROMPTS",
+        "SDXL_TURBO_OUTPUT_ROOT",
+        "SDXL_TURBO_PROMPT_JSON",
+        "SDXL_TURBO_SEED",
+        "SDXL_TURBO_SNAPSHOT",
+        "SDXL_TURBO_START_INDEX",
+        "SDXL_TURBO_STEPS",
+        "SDXL_TURBO_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "596c5626cd946929d58277e5ce3f806bbed726df7399b800d19a012bf4ffbff3"
+    },
+    {
+      "kind": "generation",
+      "source": "lora/generate_SDXL_turbo_vanilla_countgen.py",
+      "source_sha256": "30ed6f6c470c36c85295c5149b1b4a00f3de5e8e37f5dba9b3e0baef24f3c08e",
+      "release_path": "generation/generate_SDXL_turbo_vanilla_countgen.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports"
+      ],
+      "path_defaults_relocated": [
+        "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+        "generated_img_SDXL_turbo_vanilla_countgen_style_1.6k_idx_zeroshot_no_photo_of_park_street_table",
+        ".cache/hf/hub/models--stabilityai--sdxl-turbo/snapshots"
+      ],
+      "environment_options": [
+        "SDXL_TURBO_BATCH_SIZE",
+        "SDXL_TURBO_GUIDANCE_SCALE",
+        "SDXL_TURBO_MAX_PROMPTS",
+        "SDXL_TURBO_OUTPUT_ROOT",
+        "SDXL_TURBO_PROMPT_JSON",
+        "SDXL_TURBO_SEED",
+        "SDXL_TURBO_SNAPSHOT",
+        "SDXL_TURBO_START_INDEX",
+        "SDXL_TURBO_STEPS",
+        "SDXL_TURBO_TIMING_CSV"
+      ],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "a9e4771588364056027398aed779da6990311cee8a16fce057e4acfb27fb169a"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/sdxl/generate_sdxl_compbench.py",
+      "source_sha256": "54ed8f34f5d5c0644da43b0fcc31dcba5d6ec69bab7f67dde01ec971ba334936",
+      "release_path": "generation/compbench/sdxl/generate_sdxl_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b"
+      ],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "6e27e6c921562afee682ed84abe093e1d581b90d72eea2e3ba65324e0691c0c4"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/lora/generate_sdxl_lora_compbench.py",
+      "source_sha256": "26f3459574e0e0fffd90f4f3f712a95afcf1e0e7e2ba10aba60905d0d2685007",
+      "release_path": "generation/compbench/lora/generate_sdxl_lora_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [
+        ".cache/hf/hub/models--stabilityai--stable-diffusion-xl-base-1.0/snapshots/462165984030d82259a11f4367a4eed129e94a7b",
+        "lora/outputs/lora_sdxl_synthesis_gpt-image-1.5_8000_fixedlr"
+      ],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "189a2c391e1beb65add373a57191afc44b0d26f3a7283c6985695a06cc16f3c4"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/flux2_klein/generate_flux2_klein_lora_compbench.py",
+      "source_sha256": "326a50718a462e134b51eb90567ee131ceb19abcca399fbe0799ba6f5c905ffb",
+      "release_path": "generation/compbench/flux2_klein/generate_flux2_klein_lora_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "5c6637ec4e2306b5d76ff49285f0a20998473c0f2b396bf0bd1edb3e87d26c7d"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/flux2_klein/generate_flux2_klein_compbench.py",
+      "source_sha256": "a9e4b9096d60592ba78b90da86fdd439f9a77960d32aa68a5b7a6bc3532bf320",
+      "release_path": "generation/compbench/flux2_klein/generate_flux2_klein_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [],
+      "environment_options": [],
+      "native_flux": true,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "f1d626fcbfb91762ac28be7cf954a3b5bd3bf1b89932c9b252b3aca01c26d042"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/qwen_image/generate_qwen_image_lora_compbench.py",
+      "source_sha256": "b4889ac55f3f9296cdf7e775d32d39e0246973c0e701c383ad098ba0126c738e",
+      "release_path": "generation/compbench/qwen_image/generate_qwen_image_lora_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "0b09b7b7894e6f9fb62643a6e30f8cb42849f5b698ba280a91f728bf27cf5ab0"
+    },
+    {
+      "kind": "generation",
+      "source": "T2I-CompBench/generation/qwen_image/generate_qwen_image_compbench.py",
+      "source_sha256": "105278be0a5bda4e09bc25c98a533bc0d75479a0ef5e2fe1888ccb04cf84f981",
+      "release_path": "generation/compbench/qwen_image/generate_qwen_image_compbench.py",
+      "changes": [
+        "machine-specific paths resolved through generation/_research_paths.py",
+        "offline loading made opt-in; inherited offline environment respected",
+        "stdlib --help bootstrap before ML imports",
+        "CompBench repo_root resolves the separately installed original checkout"
+      ],
+      "path_defaults_relocated": [],
+      "environment_options": [],
+      "native_flux": false,
+      "core_ast_matches_original_after_path_offline_bootstrap_normalization": true,
+      "release_sha256": "408812e4f943b4deea40c2c2b2bbd281fe55d2aefeba02c968b0b83adbdcf18b"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot.json",
+      "source_sha256": "dad0d85c188e8f0f94f6bfb352d0ce3cdf1cc4ae79eb8c9ec9aa6962f087113d",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_1.6k_idx_zeroshot.json",
+      "changes": [],
+      "release_sha256": "dad0d85c188e8f0f94f6bfb352d0ce3cdf1cc4ae79eb8c9ec9aa6962f087113d"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_1.6k_idx.json",
+      "source_sha256": "a851781848cfe8a9c67958f585121cdb7c49e1a85c77db7a34b06838c4f7082f",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_1.6k_idx.json",
+      "changes": [],
+      "release_sha256": "a851781848cfe8a9c67958f585121cdb7c49e1a85c77db7a34b06838c4f7082f"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_16k_idx_zeroshot.json",
+      "source_sha256": "0b4d56954ab313c04009d7c5b19f5fc4b1cfcf217707436969871a16d496baf6",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_16k_idx_zeroshot.json",
+      "changes": [],
+      "release_sha256": "0b4d56954ab313c04009d7c5b19f5fc4b1cfcf217707436969871a16d496baf6"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of.json",
+      "source_sha256": "43a606f86c4686cef6942a41fd0a1ff4c1d73f8ab09c1fe9f9924b93b89e63db",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of.json",
+      "changes": [],
+      "release_sha256": "43a606f86c4686cef6942a41fd0a1ff4c1d73f8ab09c1fe9f9924b93b89e63db"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_16k_idx_zeroshot_no_photo_of_park_street_table.json",
+      "source_sha256": "1403c11cb6f954c31e1ac0d90ee3ebdac3ca6c32ef6a28077ad7a288e6088e17",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_16k_idx_zeroshot_no_photo_of_park_street_table.json",
+      "changes": [],
+      "release_sha256": "1403c11cb6f954c31e1ac0d90ee3ebdac3ca6c32ef6a28077ad7a288e6088e17"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_16k_idx.json",
+      "source_sha256": "0814a3119f216384c0a2517c849377dac77f44a204d32ae1a12f6e3c81866eb0",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_16k_idx.json",
+      "changes": [],
+      "release_sha256": "0814a3119f216384c0a2517c849377dac77f44a204d32ae1a12f6e3c81866eb0"
+    },
+    {
+      "kind": "prompt_manifest",
+      "source": "lora/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+      "source_sha256": "197219a06b36c780e39a6037103e0fb45bc8908f58932026f542c28b0bb9b54f",
+      "release_path": "generation/prompts/generated_img_countgen_style_prompts_1.6k_idx_zeroshot_no_photo_of_park_street_table.json",
+      "changes": [],
+      "release_sha256": "197219a06b36c780e39a6037103e0fb45bc8908f58932026f542c28b0bb9b54f"
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/train_text_to_image_lora_sdxl_fixed.py",
+      "source_sha256": "0a778ed73e9948c59e780a70d21254eae0ddc42af2a931bb4a2b0cc70110a93c",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/train_text_to_image_lora_flux2_klein.py",
+      "source_sha256": "d002697233bc0f618bc81700d124ed3eb8f90cb6b6b8f3285fc5847424072581",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/train_dreambooth_lora_qwen_image_multigpu.py",
+      "source_sha256": "2bcfd54f4d5a58e371f48da2a75c9e166febb81f6c9e9b991153c6420e6a3a1e",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/precompute_qwen_prompt_cache.py",
+      "source_sha256": "769844b83f7b8a508be30fb97d21e6b730800c1b5f412ff2d8eacc16683594c7",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/lora_block_filter.py",
+      "source_sha256": "26ec94c472332f9010a5cfe0ca6fc877915b0cebb8cd74e7db1376348850b5aa",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/train_text_to_image_lora_sdxl.py",
+      "source_sha256": "af84b3d8d9cf843827398b94953f5ed929ed1688b432c9c728ca8b01845d867f",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/official_diffusers/train_text_to_image_lora.py",
+      "source_sha256": "3dcc88d582bb9f20d4e72278f0a76749a1190ed43a6521b2cdb297efa512136a",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/official_diffusers/train_text_to_image_lora_sdxl.py",
+      "source_sha256": "1fb2a6c69d20ec243cce733e9f47109220ba826f5c58682308b0b386c3f8fa5c",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/sdxl_lora.pbs",
+      "source_sha256": "def4c335209c8622aa8bbffb92f658240cfc0d1a7744a2cba4f4439c0f698597",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/flux2_klein_lora.pbs",
+      "source_sha256": "687f9408aa8f10b3314192e92c56d05d6c89f6b56b99ab1d0404f6bc22587ff7",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/train_Qwen_Image_gptimage_8k_lora_regular_mgpu.pbs",
+      "source_sha256": "13363eb12a3d167d97ea524bc1be3ea9445d21881ce92cc1a64d533a2a730730",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/sd14_lora_first.pbs",
+      "source_sha256": "f5f111021c65d92ddcdfff6cf96d915327f054d494a0a042f25fc6eeb157dd45",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/sdxl_turbo_lora_first.pbs",
+      "source_sha256": "65df6baed6742b6ed4f16c7ae49b3b021cb608fbc54b65ce81b48c27337a1151",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "training_research_archive",
+      "source": "lora/sdxl_turbo_lora_expG_mid_r8_lr1e5_1000.pbs",
+      "source_sha256": "f7cb246c091eb360ffc42704c3c2f7d585f3e9a7c8a370a7d735a072bd56081f",
+      "public_release": false,
+      "changes": []
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/util.py",
+      "source_sha256": "ab39e974b1f696f9d51cb64eef9d82086c683771ac63e7ef14b30cced4b089e0",
+      "release_path": "generation/vendor/flux2/util.py",
+      "changes": [],
+      "release_sha256": "ab39e974b1f696f9d51cb64eef9d82086c683771ac63e7ef14b30cced4b089e0"
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/autoencoder.py",
+      "source_sha256": "bb578f78d097a88f6e7e8aa01032c10f55659729b85203ae2d5852a7889ac96a",
+      "release_path": "generation/vendor/flux2/autoencoder.py",
+      "changes": [],
+      "release_sha256": "bb578f78d097a88f6e7e8aa01032c10f55659729b85203ae2d5852a7889ac96a"
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/model.py",
+      "source_sha256": "e062691d789ec80a04a5fbc421b09d3b7e264305be1dfcb6da65d68c259e18c1",
+      "release_path": "generation/vendor/flux2/model.py",
+      "changes": [],
+      "release_sha256": "e062691d789ec80a04a5fbc421b09d3b7e264305be1dfcb6da65d68c259e18c1"
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/text_encoder.py",
+      "source_sha256": "72b1f9aa95dbefac5a0fdd2217d7be5b7e7a42966a4c9370ba4adb00c89b4761",
+      "release_path": "generation/vendor/flux2/text_encoder.py",
+      "changes": [],
+      "release_sha256": "72b1f9aa95dbefac5a0fdd2217d7be5b7e7a42966a4c9370ba4adb00c89b4761"
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/sampling.py",
+      "source_sha256": "f1a1e89651d450c05ab87840ed65011a2d25b83d811c61853ec6ed38e938d640",
+      "release_path": "generation/vendor/flux2/sampling.py",
+      "changes": [],
+      "release_sha256": "f1a1e89651d450c05ab87840ed65011a2d25b83d811c61853ec6ed38e938d640"
+    },
+    {
+      "kind": "native_flux_dependency",
+      "source": "flux2/src/flux2/system_messages.py",
+      "source_sha256": "dc0e33d0ef41967bd5440c8f772e1f816ce3cd3e82be5525ee408d1201159f78",
+      "release_path": "generation/vendor/flux2/system_messages.py",
+      "changes": [],
+      "release_sha256": "dc0e33d0ef41967bd5440c8f772e1f816ce3cd3e82be5525ee408d1201159f78"
+    }
+  ]
+}

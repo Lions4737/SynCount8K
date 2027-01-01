@@ -1,0 +1,41 @@
+--- research/precompute_qwen_prompt_cache.py
++++ training/precompute_qwen_prompt_cache.py
+@@ -6,6 +6,7 @@
+ 
+ import numpy as np
+ import torch
++from datasets import load_dataset
+ from tqdm.auto import tqdm
+ from transformers import Qwen2Tokenizer
+ from transformers.models.qwen2_5_vl.configuration_qwen2_5_vl import Qwen2_5_VLTextConfig
+@@ -84,9 +85,19 @@
+     parser.add_argument("--output_dir", default=None)
+     args = parser.parse_args()
+ 
++    # Match the trainer's imagefolder row order rather than assuming that the
++    # raw metadata order is also the order produced by datasets.
+     metadata_path = Path(args.dataset_dir) / "metadata.jsonl"
+-    rows = [json.loads(line) for line in metadata_path.read_text().splitlines() if line.strip()]
+-    captions = [row.get(args.caption_column) or args.fallback_prompt for row in rows]
++    if not metadata_path.is_file():
++        raise ValueError(f"Missing metadata.jsonl: {metadata_path}")
++    train_split = load_dataset("imagefolder", data_dir=args.dataset_dir)["train"]
++    if args.caption_column not in train_split.column_names:
++        raise ValueError(f"Missing caption column: {args.caption_column}")
++    captions = [caption or args.fallback_prompt for caption in train_split[args.caption_column]]
++    if not captions or any(not isinstance(caption, str) for caption in captions):
++        raise ValueError("Expected a nonempty dataset with string captions.")
++    if args.batch_size < 1 or args.max_sequence_length < 1:
++        raise ValueError("batch_size and max_sequence_length must be positive.")
+ 
+     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+     dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+@@ -145,6 +156,8 @@
+         json.dump(
+             {
+                 "num_examples": len(captions),
++                "captions": captions,
++                "model_path": args.model_path,
+                 "max_sequence_length": args.max_sequence_length,
+                 "embed_dtype": "float16",
+                 "mask_dtype": "uint8",

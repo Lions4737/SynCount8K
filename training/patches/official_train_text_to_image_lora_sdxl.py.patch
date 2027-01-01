@@ -1,0 +1,21 @@
+--- research/official_diffusers/train_text_to_image_lora_sdxl.py
++++ training/official_diffusers/train_text_to_image_lora_sdxl.py
+@@ -103,7 +103,7 @@
+     model_card = load_or_create_model_card(
+         repo_id_or_path=repo_id,
+         from_training=True,
+-        license="creativeml-openrail-m",
++
+         base_model=base_model,
+         model_description=model_description,
+         inference=True,
+@@ -503,6 +503,9 @@
+     if args.dataset_name is None and args.train_data_dir is None:
+         raise ValueError("Need either a dataset name or a training folder.")
+ 
++    # Release launcher uses an explicit opt-out for external logging.
++    if args.report_to == "none":
++        args.report_to = None
+     return args
+ 
+ 

@@ -1,0 +1,11 @@
+# Dependencies added by the original research numeracy evaluation jobs.
+# Also requires the installed T2I-CompBench/UniDet checkout and a compatible
+# torch/CUDA + Detectron2 + UniDet environment and detector assets; see README.
+word2number
+ruamel.yaml==0.17.32
+spacy==3.5.3
+Pillow
+numpy
+tqdm
+accelerate
+ninja

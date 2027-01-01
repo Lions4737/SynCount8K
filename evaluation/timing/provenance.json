@@ -1,0 +1,206 @@
+{
+  "entries": [
+    {
+      "release_file": "evaluation/timing/benchmark_sdxl_speed.py",
+      "source": "lora/benchmark_sdxl_speed.py",
+      "source_sha256": "ee1314a5d6a3b75f73e162a1c4a456a22c4ddb05db0b2af2835d6d14d5e91ed2",
+      "portable_sha256": "aeade0f16b94cd473e4ef72cab1604783b9ffb2221218f86f0836c92d36e060a",
+      "changes": [
+        "model and adapter defaults read from environment instead of author-specific paths",
+        "offline loading is opt-in with --offline",
+        "ML imports moved after argument parsing so --help is dependency-free",
+        "type annotations are deferred; original timing/prompt/seed logic is unchanged",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/benchmark_sdxl_speed_vanilla.py",
+      "source": "lora/benchmark_sdxl_speed_vanilla.py",
+      "source_sha256": "1c7af6462f5e778caa387385cb04cd9c958eaf239f91d697d941a81e1a6d316a",
+      "portable_sha256": "94efca464686db3e165587af3d5a0996161293da2240893de4980b35ea72bf39",
+      "changes": [
+        "model and adapter defaults read from environment instead of author-specific paths",
+        "offline loading is opt-in with --offline",
+        "ML imports moved after argument parsing so --help is dependency-free",
+        "type annotations are deferred; original timing/prompt/seed logic is unchanged",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/benchmark_sdxl_speed_lora.py",
+      "source": "lora/benchmark_sdxl_speed_lora.py",
+      "source_sha256": "ee83b53d9b38bac88233c92b6900f363611741ca50140a1a79df865f80307eba",
+      "portable_sha256": "5092128e1d1db8622d535da311df2e9a3e3e035b45c1ab5fd1c686e684a76c50",
+      "changes": [
+        "model and adapter defaults read from environment instead of author-specific paths",
+        "offline loading is opt-in with --offline",
+        "ML imports moved after argument parsing so --help is dependency-free",
+        "type annotations are deferred; original timing/prompt/seed logic is unchanged",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/benchmark_generate_countgen.py",
+      "source": "make-it-count/benchmark_generate_countgen.py",
+      "source_sha256": "382d9c31946195dee90f65e494621a52f9490e9425b0c3be287970c40db250e0",
+      "portable_sha256": "b3f612c7d50b32067a466340df8a0e4747ed4a926b19d2895ad15b6347a5c3a8",
+      "changes": [
+        "author-specific snapshot replaced with SDXL_MODEL_ID or public base-model ID",
+        "CountGen runtime imports delayed and resolved through --countgen_root / COUNTGEN_ROOT",
+        "--offline controls local model loading; optional relative config resolved within CountGen root",
+        "timing boundaries, phase logic, seed handling, prompt construction, outputs unchanged",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/benchmark_generate_lora.py",
+      "source": "make-it-count/benchmark_generate_lora.py",
+      "source_sha256": "b953b230f7fe0b9d1d003a3b8efc1fd312a282da43cdb28d899d4b7a1efd689d",
+      "portable_sha256": "f81f39eb13ffea6c07e81dfdde568b0e3ff8f691783e90c3eac5e212cc83dab6",
+      "changes": [
+        "model and adapter defaults use environment instead of author-specific paths",
+        "LoRA selection is explicit; --offline replaces forced cached-model loading",
+        "ML imports delayed until after argument parsing",
+        "original input schema, seed assignment, and unsynchronized timing boundaries preserved",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/benchmark_generate_countgen_from_json_park_street_table.py",
+      "source": "make-it-count/benchmark_generate_countgen_from_json_park_street_table.py",
+      "source_sha256": "27eceddeb3cf315e39031e1ef9edba293fbbb3d66099d1e3cb4e3f7996bc1c0c",
+      "portable_sha256": "6a79c7b09b8122afcf2d84a0e5a221e9c2784a8b81cdfbd3b5e8047a002761d8",
+      "changes": [
+        "author-specific prompt/output/snapshot paths replaced with portable paths and environment overrides",
+        "CountGen runtime delayed and loaded from configured external research checkout",
+        "offline and config resolution follow shared portable CountGen timing driver",
+        "original zero-shot prompt prefix normalization, seed handling, masking and timing boundaries unchanged",
+        "original SDXL snapshot revision retained as the default --revision; override via SDXL_MODEL_REVISION"
+      ],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/countgen_research_requirements.txt",
+      "source": "make-it-count/requirements.txt",
+      "source_sha256": "28ca744896dab04a6ca1b1e42222d5d9fae2f231d5b9ba6a67c478ea68668131",
+      "portable_sha256": "28ca744896dab04a6ca1b1e42222d5d9fae2f231d5b9ba6a67c478ea68668131",
+      "changes": [],
+      "raw_source_archived": true
+    },
+    {
+      "release_file": "evaluation/timing/countgen_config.yaml",
+      "source": "make-it-count/pipeline/pipeline_config.yaml",
+      "source_sha256": "114e0bf65a93ba1b1c60bf9b90a64fe6ddf11bb862c3885255d1f2116e4d91c2",
+      "portable_sha256": "80b4a4007edf420c66d0f8c464cfd9ea49ecef19456ef62893331e0eb05972e6",
+      "changes": [
+        "Whitespace-only YAML normalization; parsed configuration preserved."
+      ],
+      "raw_source_archived": true
+    }
+  ],
+  "raw_source_archive": "outside the public repository; exact source hashes recorded above",
+  "validation": {
+    "python_compilation": true,
+    "dependency_free_help": true,
+    "gpu_execution": false,
+    "model_downloads": false,
+    "api_calls": false,
+    "original_algorithm_ast_checks": [
+      {
+        "file": "benchmark_sdxl_speed.py",
+        "function": "timed_generate",
+        "ast_sha256": "1d9bedd1a6fceb81b19b77bdbec7068907ff830ae8fcae0041fc9f95af88e7a2",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_sdxl_speed.py",
+        "function": "run_mode",
+        "ast_sha256": "56747a66ee6b8aec7a3636f9e9cb2636052b91e3e62ec3b2923148dbf840eae8",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_sdxl_speed_vanilla.py",
+        "function": "timed_generate",
+        "ast_sha256": "d6c9e4d01b7f51c718e36eda43038d05ba1f55c16dd39b70ccc89f17ef4aca9d",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_sdxl_speed_lora.py",
+        "function": "timed_generate",
+        "ast_sha256": "d6c9e4d01b7f51c718e36eda43038d05ba1f55c16dd39b70ccc89f17ef4aca9d",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen.py",
+        "function": "read_yaml",
+        "ast_sha256": "f0addacbff613a626c3b03faf0e30ce7eaaefd74ddfa44ff443814ce8831f7b2",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen.py",
+        "function": "set_seed",
+        "ast_sha256": "a8ea46c54ebb70141c74d5e7898c0cdb842cda5401e9f27e1f95034a2c9a16a4",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen.py",
+        "function": "run_counting_pipeline_corrected_masks",
+        "ast_sha256": "420cb5b107dd2d060fbf72939b38b4568945c46a3bff8488ae402e2b86aef6f5",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen.py",
+        "function": "build_prompt_objects",
+        "ast_sha256": "c19f3f0380f2ec30078a413db253da97a7bf256150203d6eecb4b4fa85cf4d9b",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen_from_json_park_street_table.py",
+        "function": "normalize_record",
+        "ast_sha256": "fd62c73eb4b9c71d3da425d1ce3ab1360c85b5115d34ae3d9103417547c17f35",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen_from_json_park_street_table.py",
+        "function": "load_prompt_objects",
+        "ast_sha256": "3008a8ee31b87adfe225a1b2e5b9537e36913c81f33496a7bbe6f1b6ccb4e33b",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen_from_json_park_street_table.py",
+        "function": "resolve_output_path",
+        "ast_sha256": "ef4a17decb79691520a26b4d48d319eba335b7e6c0e163dac51f2abef9e8f8cf",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_countgen_from_json_park_street_table.py",
+        "function": "normalize_countgen_prompt",
+        "ast_sha256": "5432739cd2e366b8413c5fb3d485602e91f357b6b24e8370f37e52b605257a02",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_sdxl_speed_vanilla.py",
+        "function": "main measurement loop",
+        "ast_sha256": "c6c9f3fa1124990c625a619fd139c1eed8b9297f255367bef0ed8f35033d486a",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_sdxl_speed_lora.py",
+        "function": "main measurement loop",
+        "ast_sha256": "9f428e063c222561229227e587a268614dbd2833bdaed7c96783ae9774e0b665",
+        "matches_original": true
+      },
+      {
+        "file": "benchmark_generate_lora.py",
+        "function": "main measurement loop",
+        "ast_sha256": "af6cb61a1b981be1f90e9f90f029a4d63b906d8a6ee4fa9f3ecc73a26eaccc1c",
+        "matches_original": true
+      }
+    ]
+  }
+}

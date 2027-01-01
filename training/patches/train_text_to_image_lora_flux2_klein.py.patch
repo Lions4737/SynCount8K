@@ -1,0 +1,120 @@
+--- research/train_text_to_image_lora_flux2_klein.py
++++ training/train_text_to_image_lora_flux2_klein.py
+@@ -13,6 +13,9 @@
+ # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
++#
++# SynCount8K release preparation: copied from the local research trainer;
++# default experiment tracking is disabled. The training objective is retained.
+ 
+ # Text-to-image LoRA variant:
+ # This file is intentionally self-contained. It is based on the diffusers
+@@ -28,23 +31,9 @@
+ # metadata.jsonl:
+ #   {"file_name": "subdir/image_b.png", "text": "a photo of two airplanes"}
+ #
+-# /// script
+-# dependencies = [
+-#     "diffusers @ git+https://github.com/huggingface/diffusers.git",
+-#     "torch>=2.0.0",
+-#     "accelerate>=0.31.0",
+-#     "transformers>=4.41.2",
+-#     "ftfy",
+-#     "tensorboard",
+-#     "Jinja2",
+-#     "peft>=0.11.1",
+-#     "sentencepiece",
+-#     "torchvision",
+-#     "datasets",
+-#     "bitsandbytes",
+-#     "prodigyopt",
+-# ]
+-# ///
++# Release fixes: gather wrapped FSDP state on all ranks before LoRA export;
++# preserve live model precision during Qwen checkpoints. See REPRODUCIBILITY.md.
++# Install dependencies from the model-specific requirements-training file.
+ 
+ import argparse
+ import copy
+@@ -180,7 +169,6 @@
+     model_card = load_or_create_model_card(
+         repo_id_or_path=repo_id,
+         from_training=True,
+-        license="other",
+         base_model=base_model,
+         prompt=validation_prompt or instance_prompt,
+         model_description=model_description,
+@@ -652,17 +640,17 @@
+         action="store_true",
+         default=False,
+         help=(
+-            "Cache per-image caption embeddings before training. This is faster but can exceed the 100 GiB "
+-            "debug-g memory limit for 8k custom-caption FLUX2 runs."
++            "Cache per-image caption embeddings before training. This is faster but can exceed the "
++            "available host memory for 8k custom-caption FLUX2 runs."
+         ),
+     )
+     parser.add_argument(
+         "--report_to",
+         type=str,
+-        default="tensorboard",
++        default="none",
+         help=(
+-            'The integration to report the results and logs to. Supported platforms are `"tensorboard"`'
+-            ' (default), `"wandb"` and `"comet_ml"`. Use `"all"` to report to all integrations.'
++            'The integration to report results and logs to. Use `"none"` (default) to disable tracking. Supported platforms are `"tensorboard"`'
++            ', `"wandb"` and `"comet_ml"`. Use `"all"` to report to all integrations.'
+         ),
+     )
+     parser.add_argument(
+@@ -733,6 +721,9 @@
+     env_local_rank = int(os.environ.get("LOCAL_RANK", -1))
+     if env_local_rank != -1 and env_local_rank != args.local_rank:
+         args.local_rank = env_local_rank
++
++    if args.report_to == "none":
++        args.report_to = None
+ 
+     return args
+ 
+@@ -1223,7 +1214,7 @@
+         for model in models:
+             if isinstance(unwrap_model(model), transformer_cls):
+                 transformer_model = model
+-                modules_to_save["transformer"] = model
++                modules_to_save["transformer"] = unwrap_model(model)
+             else:
+                 raise ValueError(f"unexpected save model: {model.__class__}")
+ 
+@@ -1231,7 +1222,7 @@
+             raise ValueError("No transformer model found in 'models'")
+ 
+         # 2) Optionally gather FSDP state dict once
+-        state_dict = accelerator.get_state_dict(model) if is_fsdp else None
++        state_dict = accelerator.get_state_dict(transformer_model) if is_fsdp else None
+ 
+         # 3) Only main process materializes the LoRA state dict
+         transformer_lora_layers_to_save = None
+@@ -1241,7 +1232,7 @@
+                 peft_kwargs["state_dict"] = state_dict
+ 
+             transformer_lora_layers_to_save = get_peft_model_state_dict(
+-                unwrap_model(transformer_model) if is_fsdp else transformer_model,
++                unwrap_model(transformer_model),
+                 **peft_kwargs,
+             )
+ 
+@@ -1803,11 +1794,11 @@
+     accelerator.wait_for_everyone()
+ 
+     if is_fsdp:
+-        transformer = unwrap_model(transformer)
+         state_dict = accelerator.get_state_dict(transformer)
+     if accelerator.is_main_process:
+         modules_to_save = {}
+         if is_fsdp:
++            transformer = unwrap_model(transformer)
+             if args.bnb_quantization_config_path is None:
+                 if args.upcast_before_saving:
+                     state_dict = {

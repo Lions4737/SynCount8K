@@ -1,0 +1,18 @@
+# Environment proposal based on local research package metadata.
+# PyTorch 2.8.0 / torchvision 0.23.0 replace the original container's development
+# PyTorch build; this portable combination still needs a fresh GPU smoke test.
+torch==2.8.0
+torchvision==0.23.0
+diffusers==0.35.1
+transformers==4.46.2
+accelerate==1.10.1
+peft==0.17.1
+datasets==4.2.0
+huggingface-hub==0.35.3
+numpy==1.26.4
+safetensors==0.6.2
+Pillow
+packaging
+tqdm
+ftfy
+Jinja2

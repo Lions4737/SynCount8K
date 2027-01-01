@@ -1,0 +1,20 @@
+# Separate environment from SDXL and Qwen-Image. Research Diffusers source pinned
+# from the local environment's direct_url.json; fresh GPU validation is pending.
+# The original container used a development PyTorch build; 2.8.0 is a portable proposal.
+torch==2.8.0
+torchvision==0.23.0
+diffusers @ git+https://github.com/huggingface/diffusers.git@ed0711878cfed79aba2e4cf0712b2fcd8bead577
+transformers==4.52.4
+accelerate==1.13.0
+peft==0.19.1
+datasets==4.8.5
+huggingface-hub==0.36.2
+numpy==1.26.4
+safetensors==0.8.0rc1
+Pillow
+packaging
+tqdm
+ftfy
+Jinja2
+sentencepiece
+protobuf
