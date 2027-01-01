@@ -1,3 +1,0 @@
-# Unified-diff context lines include a literal space, including on blank lines.
-# Keep reviewable patch bytes intact instead of stripping valid diff context.
-*.patch whitespace=-blank-at-eol,-blank-at-eof

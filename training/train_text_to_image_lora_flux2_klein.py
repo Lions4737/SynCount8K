@@ -31,8 +31,7 @@
 # metadata.jsonl:
 #   {"file_name": "subdir/image_b.png", "text": "a photo of two airplanes"}
 #
-# Release fixes: gather wrapped FSDP state on all ranks before LoRA export;
-# preserve live model precision during Qwen checkpoints. See REPRODUCIBILITY.md.
+# SynCount8K: gather wrapped FSDP state before exporting LoRA adapters.
 # Install dependencies from the model-specific requirements-training file.
 
 import argparse

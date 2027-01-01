@@ -20,6 +20,7 @@ Single-node launches recompute prompt embeddings by default.
 Release learning rate is 1e-4. Original per-process batch 1 and accumulation 4 are retained.
 Set PRECOMPUTE_PROMPTS=0 only when reusing an unchanged dataset, model, and sequence length with an existing cache.
 Use environment variables to set the model, dataset, output, and sequence length.
+Checkpoint resume restores adapter weights and the step count, not optimizer, scheduler, or RNG state.
 Additional arguments override other trainer defaults. See training/train_dreambooth_lora_qwen_image_multigpu.py --help.
 EOF
   exit 0

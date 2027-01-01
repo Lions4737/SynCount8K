@@ -1,7 +1,7 @@
-# Third-party review notice
+# Third-party notice
 
-The `upstream/` files are copied from the author's existing local T2I-CompBench checkout solely to prepare a reviewable code release. They are not newly authored SynCount8K scoring code. Original copyright and license text is retained. Line endings and trailing whitespace are normalized in the publication copy; Python ASTs were checked to remain identical. Exact original bytes are archived outside the public repository, and both source/release hashes are recorded in `../benchmark_sources.json`.
+The `upstream/` directory contains T2I-CompBench and UniDet sources. Original copyright and license headers are retained; this project does not assign them an Apache, MIT, or other replacement license.
 
-No root license file for T2I-CompBench was found in the supplied checkout. Some required expert modules state NVIDIA Source Code License-NC and link to the Prismer license; other UniDet modules retain their own original copyright notices. This preparation does not assign Apache/MIT or another new license to those components.
+No root license was found in the supplied T2I-CompBench checkout. Some expert modules cite NVIDIA Source Code License-NC and the Prismer license; other components retain their own notices. Redistribution conditions require confirmation before external publication.
 
-**External publication of this bundled third-party subtree remains pending verification of the applicable component license texts and redistribution conditions.** Until that is resolved, an existing authorized local checkout can be used as the dependency; detector weights and serialized label assets must also be obtained under their own terms. No such assets are redistributed here.
+Detector weights and serialized detector assets are obtained separately under their own terms.

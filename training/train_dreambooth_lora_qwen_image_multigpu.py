@@ -18,7 +18,7 @@
 # trainer; default tracking is disabled and stale HiDream naming is corrected.
 
 # Release fixes: gather wrapped FSDP state on all ranks before LoRA export;
-# preserve live model precision during Qwen checkpoints. See REPRODUCIBILITY.md.
+# preserve live model precision during checkpoint export.
 # Install dependencies from the model-specific requirements-training file.
 
 import argparse
