@@ -1,3 +1,5 @@
+# Historical environment inventory, not a portable installation lock.
+# Configure the external CountGen checkout using its supported installation instructions.
 absl-py==2.1.0
 accelerate==0.18.0
 aiohttp==3.9.3

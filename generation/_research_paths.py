@@ -33,8 +33,16 @@ def research_path(relative: str) -> str:
         if not hub:
             hf_home = Path(os.environ.get("HF_HOME", "~/.cache/huggingface")).expanduser()
             hub = str(hf_home / "hub")
-        # Preserve the exact snapshot revision, rather than silently selecting main.
-        return str(Path(hub).expanduser() / relative.removeprefix(".cache/hf/hub/"))
+        cache_relative = relative.removeprefix(".cache/hf/hub/")
+        cached_source = Path(hub).expanduser() / cache_relative
+        if cached_source.is_dir():
+            return str(cached_source)
+        # Let the pipeline use the Hub on a fresh machine. This helper performs
+        # no downloads; existing caches and explicit source overrides still win.
+        repository = Path(cache_relative).parts[0]
+        if repository.startswith("models--"):
+            return repository.removeprefix("models--").replace("--", "/", 1)
+        return str(cached_source)
     if relative.startswith("lora/generated_img_countgen_style_prompts"):
         root = Path(os.environ.get("SYNCOUNT8K_PROMPT_DIR", str(GENERATION_ROOT / "prompts")))
         return str(root / Path(relative).name)

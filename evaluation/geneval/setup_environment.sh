@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Portable form of the existing geneval/setup_geneval_eval_env.pbs package/build steps.
+# GenEval dependency installation and native-operation build setup.
 # Run inside the intended CUDA/PyTorch environment; this installs packages.
 set -euo pipefail
 if [[ "${1:-}" == "--help" ]]; then

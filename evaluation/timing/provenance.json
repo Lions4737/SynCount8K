@@ -88,8 +88,10 @@
       "release_file": "evaluation/timing/countgen_research_requirements.txt",
       "source": "make-it-count/requirements.txt",
       "source_sha256": "28ca744896dab04a6ca1b1e42222d5d9fae2f231d5b9ba6a67c478ea68668131",
-      "portable_sha256": "28ca744896dab04a6ca1b1e42222d5d9fae2f231d5b9ba6a67c478ea68668131",
-      "changes": [],
+      "portable_sha256": "e2e35db4d6641d8575f13aadcb201ba81675be17f4ba2d58c736db27b9a1b2fa",
+      "changes": [
+        "Added header identifying this as a historical environment inventory, not a portable installation lock. Package inventory unchanged."
+      ],
       "raw_source_archived": true
     },
     {

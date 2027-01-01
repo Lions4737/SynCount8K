@@ -61,7 +61,19 @@ def link_sdxl_or_lora(model_name: str, src_dir: Path) -> dict:
     }
 
 
-def link_countgen() -> dict:
+def link_countgen() -> dict | None:
+    source_setting = os.environ.get('COMPBENCH_COUNTGEN_OUTPUT_ROOT', '').strip()
+    if not source_setting:
+        print('Skipping CountGen: set COMPBENCH_COUNTGEN_OUTPUT_ROOT to include its split outputs.')
+        return None
+    source_root = Path(source_setting).expanduser().resolve()
+    if not source_root.is_dir():
+        raise FileNotFoundError(f'Missing CountGen output root: {source_root}')
+    if not any((source_root / f'part{part_idx:02d}').is_dir() for part_idx in range(1, 11)):
+        raise FileNotFoundError(f'Expected CountGen split directories part01 through part10 under {source_root}')
+    if len(PROMPTS) < 300:
+        raise ValueError('CountGen preparation requires the 300 original numeracy prompts.')
+
     out_dir = EVAL_ROOT / 'countgen_300'
     samples = ensure_clean_samples_dir(out_dir)
 
@@ -69,14 +81,9 @@ def link_countgen() -> dict:
     for part_idx in range(1, 11):
         base_seed = 42 + (part_idx - 1) * 30
         global_base = (part_idx - 1) * 30
-        run_dir = ROOT / 'generation' / 'outputs' / f'countgen_split_part{part_idx:02d}_14287{19 + part_idx}.opbs'
-
-        # If run id changes in future, fallback to newest partXX_*.opbs dir.
-        if not run_dir.exists():
-            cands = sorted((ROOT / 'generation' / 'outputs').glob(f'countgen_split_part{part_idx:02d}_*.opbs'))
-            if not cands:
-                continue
-            run_dir = cands[-1]
+        run_dir = source_root / f'part{part_idx:02d}'
+        if not run_dir.is_dir():
+            continue
 
         for local_idx in range(30):
             qid = global_base + local_idx
@@ -89,6 +96,11 @@ def link_countgen() -> dict:
             safe_unlink(dst)
             dst.symlink_to(cands[0])
             created += 1
+
+    if created == 0:
+        raise ValueError(f'No CountGen images matched the expected seed filenames under {source_root}')
+    if created != 300:
+        print(f'CountGen: linked {created}/300 images; check the configured split outputs.')
 
     return {
         'model': 'countgen_300',
@@ -144,7 +156,7 @@ def write_report(rows: list[dict]) -> None:
         '',
         '## Notes',
         '- SDXL/LoRA use one image per prompt (qid%10==0) and are reindexed to qid 0..299.',
-        '- CountGen uses the 10 split outputs and is normalized to prompt_qid format.',
+        '- When configured, CountGen uses part01 through part10 and is normalized to prompt_qid format.',
         '- If score is `NA`, run `numeracy_eval.py` for that model directory and re-run this script.',
     ]
     md_path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
@@ -156,7 +168,9 @@ def main() -> None:
     prep_rows = []
     prep_rows.append(link_sdxl_or_lora('sdxl_300', Path(os.environ.get('COMPBENCH_SDXL_SAMPLES', str(ROOT / 'generation' / 'outputs' / 'sdxl_full' / 'samples')))))
     prep_rows.append(link_sdxl_or_lora('lora_300', Path(os.environ.get('COMPBENCH_LORA_SAMPLES', str(ROOT / 'generation' / 'outputs' / 'lora_full' / 'samples')))))
-    prep_rows.append(link_countgen())
+    countgen_row = link_countgen()
+    if countgen_row is not None:
+        prep_rows.append(countgen_row)
 
     rows = []
     for r in prep_rows:

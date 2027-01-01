@@ -24,7 +24,7 @@ python evaluation/timing/benchmark_sdxl_speed_lora.py \
 
 ## CountGen
 
-Use a configured [Make It Count](https://github.com/Litalby1/make-it-count) checkout with its model assets and [dependencies](countgen_research_requirements.txt). Run from that checkout:
+Use a configured [Make It Count](https://github.com/Litalby1/make-it-count) checkout with its model assets and upstream installation instructions. The [historical environment inventory](countgen_research_requirements.txt) is a reference, not an installation lock. Run from that checkout:
 
 ```bash
 export COUNTGEN_ROOT=/path/to/configured/make-it-count

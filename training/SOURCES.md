@@ -2,7 +2,7 @@
 
 The primary training filenames now follow the research workspace. `train_sdxl.py`, `train_flux2_klein.py`, and `train_qwen_image.py` remain compatibility entry points; the shell launchers invoke the research filenames directly.
 
-The research workspace was not versioned. SHA-256 identifies the input source, not an upstream Diffusers commit. Unmodified originals and PBS launch files are archived outside the public Git repository. No weights, images, runtime logs, or paper PDF are included.
+The research workspace was not versioned. SHA-256 identifies the input source, not an upstream Diffusers commit. Unmodified originals and launch configurations are archived outside the public Git repository. No weights, images, runtime logs, or paper PDF are included.
 
 | Public implementation | Research source | Original SHA-256 | Reviewable patch |
 |---|---|---|---|
@@ -26,10 +26,10 @@ The research workspace was not versioned. SHA-256 identifies the input source, n
 
 ## Launch settings
 
-Main launchers start from `sdxl_lora.pbs`, `flux2_klein_lora.pbs`, and `train_Qwen_Image_gptimage_8k_lora_regular_mgpu.pbs`. The author selected the corrected learning rate for the release: the main three models now launch at `1e-4`, including Qwen (the original Qwen job used `2e-4`). This is an intentional release configuration change; the original source and job hashes/history remain unchanged.
+Main launchers preserve the model-specific research training configurations. The author selected the corrected learning rate for the release: the main three models now launch at `1e-4`, including Qwen (the original Qwen job used `2e-4`). This is an intentional release configuration change; the original source and job hashes/history remain unchanged.
 
 Original batch settings are retained: SDXL per-process batch 8 × accumulation 4 × one process = 32; FLUX 1 × 4 × one process = 4; Qwen 1 × 4 × two processes = 8. The manuscript's batch-size wording still needs to describe these settings. The historical [audit](../PAPER_SETTINGS_AUDIT.md) records the original configurations and must not be read as the current launch-learning-rate choice.
 
-Qwen's launcher supports both a single machine with at least two GPUs and the original two-machine, one-GPU-per-machine layout. For multiple machines, set total `NUM_PROCESSES`, `NUM_MACHINES`, a distinct `MACHINE_RANK`, and shared `MAIN_PROCESS_IP` / `MAIN_PROCESS_PORT` on each machine. The prompt cache must be precomputed once in shared `OUTPUT_DIR` and all machines must launch with `PRECOMPUTE_PROMPTS=0`; the wrapper does not race to create a cache or wait indefinitely for another rank. Its original two-process batch remains 8 in either topology.
+Qwen's launcher supports GPUs on one machine or across multiple machines. For multiple machines, set total `NUM_PROCESSES`, `NUM_MACHINES`, a distinct `MACHINE_RANK`, and shared `MAIN_PROCESS_IP` / `MAIN_PROCESS_PORT` on each machine. The prompt cache must be precomputed once in shared `OUTPUT_DIR` and all machines must launch with `PRECOMPUTE_PROMPTS=0`; the wrapper does not race to create a cache or wait indefinitely for another rank. Its original two-process batch remains 8 in either topology.
 
-The SD1.4 wrapper preserves `sd14_lora_first.pbs`. Turbo has two explicit, differently configured research profiles: `initial` and `expG`. `TURBO_PROFILE` is required so no experiment is silently labeled as the paper result. The initial rank16/10000-step run and the expG rank8/1000-step, LR1e-5, mid-block run do not establish which checkpoint produced the appendix table.
+The SD1.4 wrapper preserves its research training configuration. Turbo has two explicit, differently configured research profiles: `initial` and `expG`. `TURBO_PROFILE` is required so no experiment is silently labeled as the paper result. The initial rank16/10000-step run and the expG rank8/1000-step, LR1e-5, mid-block run do not establish which checkpoint produced the appendix table.

@@ -6,8 +6,8 @@ cd "$REPO_ROOT"
 if [[ "${1:-}" == "--help" ]]; then
   cat <<'EOF'
 Usage: TURBO_PROFILE=initial|expG DATA_DIR=data/SynCount8K bash scripts/train_sdxl_turbo.sh [trainer arguments]
-initial: sdxl_turbo_lora_first.pbs; rank16,10000steps,LR1e-4,all default targets.
-expG: sdxl_turbo_lora_expG_mid_r8_lr1e5_1000.pbs; rank8,1000steps,LR1e-5,mid-block targets.
+initial: rank16,10000steps,LR1e-4,all default targets.
+expG: rank8,1000steps,LR1e-5,mid-block targets.
 Both use resolution512,per-process batch8,accumulation4,bf16,seed42.
 Neither profile is asserted to be the manuscript's final reported configuration.
 EOF

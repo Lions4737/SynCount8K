@@ -103,9 +103,10 @@
       "source_sha256": "b1ced9c4a4e9d81eed487e7557d12fc40a912a04c1d954a9eb6c7601984b2cf6",
       "public_file": "evaluation/compbench/prepare_and_summarize_numeracy_300.py",
       "changes": [
-        "Path/model/output configuration exposed through environment or relative defaults; score computation unchanged."
+        "Path/model/output configuration exposed through environment or relative defaults; score computation unchanged.",
+        "CountGen inputs use an explicit split-output root with part01 through part10; scheduler job names are not used. Seed/qid mapping and scoring are preserved; unconfigured CountGen results are omitted."
       ],
-      "release_sha256": "f2997bc9d43910e1459c14fc241c6d94776cdf22101d12e69bd26e6ff2c82b1f"
+      "release_sha256": "d69a3f9aa389ee36b174d830855fbc345e34b2ac9c6edbe77b62e24f11087546"
     },
     {
       "source": "geneval/environment.yml",
@@ -599,12 +600,14 @@
     {
       "file": "evaluation/geneval/run.sh",
       "basis": "geneval/evaluate_generated_images.pbs",
-      "changes": "Remove scheduler/container/site-specific paths; retain same evaluator and summarizer commands."
+      "changes": "Remove scheduler/container/site-specific paths; retain same evaluator and summarizer commands.",
+      "release_sha256": "cd74e45ea4226b500e0b0914d9c46f306d4e6860f58615ebc7fbbc3d58a749d8"
     },
     {
       "file": "evaluation/geneval/setup_environment.sh",
       "basis": "geneval/setup_geneval_eval_env.pbs",
-      "changes": "Portable transcription of dependency install and original C++17 MMCV build patch; no scheduler/container paths or destructive environment cleanup."
+      "changes": "Portable transcription of dependency install and original C++17 MMCV build patch; no scheduler/container paths or destructive environment cleanup.",
+      "release_sha256": "bc19642c9cc03864e3f85ac50c702a924713f34122e8803951aa8781eb31fd1c"
     }
   ],
   "validation": {
@@ -616,5 +619,6 @@
     "gpu_execution": false,
     "model_downloads": false,
     "native_build": false
-  }
+  },
+  "public_source_tracking": "All declared public source and label-space files are included; root dataset ignores do not exclude nested source-code directories."
 }

@@ -25,8 +25,8 @@
 
 ## 移植と公開
 
-16. **機能修正の確認**：FSDPの全rank保存・full-state収集・adapter復元、Qwen caption cacheの順序照合は元コードからの機能変更です。パスの移植と区別して記録し、GPUで保存・再開・生成まで確認します。Miyabiの1node1GPUに合わせてQwen wrapperへ複数ノード引数を追加し、キャッシュ事前生成を必須にしました。全Transformerを各GPUにloadしてから分割するため初期メモリにも注意が必要です。Qwenの現resumeはoptimizer/scheduler/RNGを含む完全復元ではありません。非標準設定ではvalidation_prompt利用時にvalidation_epochsを正値にする必要があり、FLUXのFSDP resume/古いcheckpoint削除も実機確認対象です。
-17. **実行環境**：元SDXL/FLUXはPython3.12とNVIDIAコンテナの開発版PyTorchを利用していました。公開requirementsのPyTorch2.8候補は同一環境ではなく未検証です。元runtimeの記録、model/source revision、fresh install、短い学習、分散保存、評価を検証します。
+16. **機能修正の確認**：FSDPの全rank保存・full-state収集・adapter復元、Qwen caption cacheの順序照合は元コードからの機能変更です。パスの移植と区別して記録し、GPUで保存・再開・生成まで確認します。Qwen wrapperは単一マシンと複数マシンのGPU構成に対応し、複数マシンではキャッシュ事前生成を必須にしています。全Transformerを各GPUにloadしてから分割するため初期メモリにも注意が必要です。Qwenの現resumeはoptimizer/scheduler/RNGを含む完全復元ではありません。非標準設定ではvalidation_prompt利用時にvalidation_epochsを正値にする必要があり、FLUXのFSDP resume/古いcheckpoint削除も実機確認対象です。
+17. **実行環境**：公開requirementsはPython3.12とPyTorch2.8を想定していますが、クリーン環境からの導入・GPU実行は未検証です。model/source revisionを固定し、fresh install、短い学習、分散保存、評価を検証します。
 18. **ライセンス**：元Hugging Face/FLUX/GenEvalの表記とライセンスを保持します。CompBenchのroot licenseと各依存component（NVIDIAのNC表記を含む）の再配布条件、新規helper・公開promptのlicenseを公開前に確認します。学習済み重みはモデル・サービス条件に従う別の公開判断です。
 19. **公開物の最終点検**：固有絶対パス、認証情報、データ、モデル重み、private PDF、出力ログをGitに混ぜず、READMEの全入口と依存ファイルを照合します。元の実験フォルダは変更しません。まだGitHubへpushしていません。
 20. **データ公開との切り分け**：GitHubはコードと公開可能なprompt・説明です。HFは公開metadataと手動審査付き画像を分ける計画です。画像の研究限定契約、所属・機関メール確認の担当、生成元サービス/所属機関の条件、metadataのlicenseはデータ公開時の残件で、コード整理のために画像を公開する必要はありません。

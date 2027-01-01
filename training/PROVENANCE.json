@@ -125,7 +125,7 @@
     "qwen_supported_launch_topologies": {
       "single_node": "NUM_MACHINES=1, total NUM_PROCESSES>=2",
       "multi_node": "Total process count divisible by NUM_MACHINES; unique explicit MACHINE_RANK and shared rendezvous endpoint; precomputed shared prompt-cache arrays required",
-      "original_miyabi_example": {
+      "two_machine_example": {
         "num_processes": 2,
         "num_machines": 2,
         "processes_per_machine": 1

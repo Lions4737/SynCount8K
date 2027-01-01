@@ -905,5 +905,11 @@
       "changes": [],
       "release_sha256": "dc0e33d0ef41967bd5440c8f772e1f816ce3cd3e82be5525ee408d1201159f78"
     }
-  ]
+  ],
+  "portable_path_helper": {
+    "release_path": "generation/_research_paths.py",
+    "release_sha256": "87cd6e4e138fd1b29fd69382e5c3d35d5bbd90621d8a651c7b24ee8418805fdc",
+    "model_resolution": "Explicit override first, then an existing referenced cache snapshot, then the Hub model ID on a fresh machine. The helper performs no downloads. Use an explicit snapshot source to pin a revision.",
+    "sampling_changed": false
+  }
 }

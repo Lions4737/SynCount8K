@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Port of sd14_lora_first.pbs settings; paper/result correspondence is unresolved.
+# SD1.4 research settings; paper/result correspondence is unresolved.
 set -euo pipefail
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"

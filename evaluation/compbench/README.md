@@ -34,4 +34,6 @@ COMPBENCH_LORA_SAMPLES=outputs/compbench/lora/samples \
 
 Run the scorer on the prepared model directories, then rerun the helper to update `numeracy_300_comparison.csv`.
 
+To include CountGen, set `COMPBENCH_COUNTGEN_OUTPUT_ROOT` to a directory with `part01/` through `part10/`, each containing its 30 original `*_seed_XXXXXX.png` outputs (seeds 42–341). CountGen is skipped when this variable is unset.
+
 Third-party redistribution review is pending; see [NOTICE.md](NOTICE.md).

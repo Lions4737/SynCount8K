@@ -32,12 +32,12 @@ Wrapper evidence: [SDXL](scripts/train_sdxl.sh), [FLUX](scripts/train_flux2_klei
 
 The original research jobs and actual training logs corroborate these defaults:
 
-| Research log basename | Observed settings |
+| Historical training evidence | Observed settings |
 |---|---|
-| SDXL `run_1279118.opbs.log`, lines 33–36 | Per-device batch 8, total batch 32, accumulation 4, 10,000 steps |
-| FLUX `run_2088817.opbs.log`, lines 43–46 | Per-device batch 1, total batch 4, accumulation 4, 10,000 steps |
-| Qwen `train_Qwen_Image_gptimage_8k_lora_regular_mgpu_2103389.opbs.log`, lines 184 and 576–579 | LR `2e-4`, per-device batch 1, total batch 8, accumulation 4, 10,000 steps |
-| Qwen regular runs `2104179` and `2107459`, lines 28 and 420–423 | Same LR, batch, accumulation, and steps |
+| SDXL training log | Per-device batch 8, total batch 32, accumulation 4, 10,000 steps |
+| FLUX training log | Per-device batch 1, total batch 4, accumulation 4, 10,000 steps |
+| Qwen training log | LR `2e-4`, per-device batch 1, total batch 8, accumulation 4, 10,000 steps |
+| Additional Qwen training logs | Same LR, batch, accumulation, and steps |
 
 These logs are research-workspace evidence, not files shipped in this release. Their output directories correspond to the candidate weight locations. This still does not prove their relationship to every number in Table 1. Changing the public wrapper values alone would create a different training run, not establish reproduction of the existing weights.
 
